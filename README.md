@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="./public/logo.png" alt="MyDevice Logo" width="84" height="84" />
+</p>
 
-## Getting Started
+<h1 align="center">MyDevice Landing — mydevice.mosyahi.my.id</h1>
 
-First, run the development server:
+<p align="center">
+  Official bilingual (<strong>ID / EN</strong>) download landing page for <strong>MyDevice</strong> — a lightweight, open-source Windows system monitor, safe/developer cleaner, and local security center built with <strong>Rust &amp; Tauri v2</strong>.
+</p>
+
+<p align="center">
+  <a href="https://mydevice.mosyahi.my.id"><strong>Live Site (mydevice.mosyahi.my.id)</strong></a> &bull;
+  <a href="https://github.com/mosyahi/mydevice/releases/latest"><strong>Latest Release</strong></a> &bull;
+  <a href="https://mosyahi.my.id"><strong>Mosyahi Ecosystem</strong></a>
+</p>
+
+---
+
+## Highlights
+
+- **Live GitHub Releases Integration**: Automatically fetches the latest release tag, `.exe` installer link, and file size from `mosyahi/mydevice`.
+- **Bilingual (ID / EN) & Dark/Light Mode**: Instant language and theme switchers persisted locally.
+- **Native Screenshot Gallery**: Interactive tabs + lightbox zoom showcasing real Windows captures (`dashboard`, `storage`, `tools`, `command-palette`, `help`).
+- **Performance Benchmark**: Animated comparison bars and full breakdown comparing MyDevice (`~3.7 MB` installer, `~18 MB` tray RAM, `0%` telemetry) against commercial cleaners and Electron utilities.
+- **Safety & FAQ**: Transparent SmartScreen explanation, system requirements, and MIT Open Source links.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router + Turbopack) + React 19 + TypeScript
+- **Styling**: Tailwind CSS v4
+- **Motion & Scroll**: Framer Motion + Lenis Smooth Scroll
+- **Icons**: Lucide React
+
+---
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build for production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```
