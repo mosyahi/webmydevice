@@ -12,7 +12,7 @@ export function FeaturesBento() {
   const copy = MYDEVICE_COPY[lang].features;
 
   return (
-    <section id="features" className="relative py-24">
+    <section id="features" className="relative scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold tracking-[0.22em] text-emerald-400">

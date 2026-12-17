@@ -15,7 +15,7 @@ export function ScreenshotGallery() {
   const current = copy.items[activeIdx];
 
   return (
-    <section id="screenshots" className="relative py-24">
+    <section id="screenshots" className="relative scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center max-w-2xl mx-auto">
           <span className="font-mono text-xs font-semibold tracking-[0.22em] text-emerald-400">
