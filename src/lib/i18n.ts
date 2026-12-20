@@ -144,12 +144,12 @@ export const MYDEVICE_COPY = {
       ],
       tableHeaders: [
         "Kriteria Teknis",
-        "MyDevice v3.1.0",
+        "MyDevice v3.2.0",
         "Cleaner Komersial",
         "Utilitas Electron",
       ],
       rows: [
-        ["Ukuran Installer", "~3.7 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
+        ["Ukuran Installer", "~4.13 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
         ["Ruang Disk Terpasang", "~9 MB", "120 – 280 MB", "250 – 450 MB"],
         ["Penggunaan Idle CPU", "~0.1 – 0.3% (Win32/PDH)", "1 – 5% + services", "1 – 4%"],
         ["RAM di Tray (Background)", "~18 MB (Auto-Trim)", "100 – 300 MB", "180 – 450 MB"],
@@ -344,12 +344,12 @@ export const MYDEVICE_COPY = {
       ],
       tableHeaders: [
         "Technical Criteria",
-        "MyDevice v3.1.0",
+        "MyDevice v3.2.0",
         "Commercial Cleaners",
         "Electron Utilities",
       ],
       rows: [
-        ["Installer Size", "~3.7 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
+        ["Installer Size", "~4.13 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
         ["Installed Disk Footprint", "~9 MB", "120 – 280 MB", "250 – 450 MB"],
         ["Idle CPU Usage", "~0.1 – 0.3% (Win32/PDH)", "1 – 5% + services", "1 – 4%"],
         ["Background RAM (Tray)", "~18 MB (Auto-Trim)", "100 – 300 MB", "180 – 450 MB"],

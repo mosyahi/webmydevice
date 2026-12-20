@@ -9,10 +9,10 @@ export interface ReleaseInfo {
 }
 
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v3.1.0",
+  version: "v3.2.0",
   downloadUrl: "https://github.com/mosyahi/mydevice/releases/latest",
   releasePageUrl: "https://github.com/mosyahi/mydevice/releases",
-  sizeLabel: "~3.7 MB",
+  sizeLabel: "~4.13 MB",
   stars: 94,
   totalDownloads: 2099,
   loadingStats: false,
