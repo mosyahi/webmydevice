@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { MyDeviceProvider } from "@/components/MyDeviceProvider";
 import { fetchGitHubReleaseInfo } from "@/lib/github";
 
@@ -180,6 +181,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MyDeviceProvider initialRelease={initialRelease}>{children}</MyDeviceProvider>
+        <Analytics />
       </body>
     </html>
   );
