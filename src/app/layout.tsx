@@ -101,7 +101,7 @@ const jsonLd = {
       name: "MyDevice",
       operatingSystem: "Windows 10, Windows 11 (x64)",
       applicationCategory: "UtilitiesApplication",
-      softwareVersion: "3.0.1",
+      softwareVersion: "3.1.0",
       fileSize: "3.7MB",
       license: "https://github.com/mosyahi/mydevice/blob/main/LICENSE",
       downloadUrl: "https://github.com/mosyahi/mydevice/releases/latest",
