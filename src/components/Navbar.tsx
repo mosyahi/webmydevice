@@ -63,7 +63,19 @@ export function Navbar() {
         </nav>
 
         {/* Right: Live GitHub Badges + Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Mobile-visible compact Stars badge */}
+          <a
+            href="https://github.com/mosyahi/mydevice"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/10 px-2 py-1 font-mono text-[11px] font-semibold text-amber-400 lg:hidden"
+            aria-label="GitHub Stars"
+          >
+            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+            <span>{starsLabel}</span>
+          </a>
+
           <div className="hidden items-center gap-1.5 lg:flex">
             <a
               href="https://github.com/mosyahi/mydevice"

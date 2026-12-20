@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MyDeviceProvider } from "@/components/MyDeviceProvider";
+import { fetchGitHubReleaseInfo } from "@/lib/github";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -159,11 +160,13 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialRelease = await fetchGitHubReleaseInfo();
+
   return (
     <html
       lang="id"
@@ -176,7 +179,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <MyDeviceProvider>{children}</MyDeviceProvider>
+        <MyDeviceProvider initialRelease={initialRelease}>{children}</MyDeviceProvider>
       </body>
     </html>
   );

@@ -3,18 +3,11 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { type Lang } from "@/lib/i18n";
+import { FALLBACK_RELEASE, type ReleaseInfo } from "@/lib/github";
+
+export type { ReleaseInfo };
 
 type Theme = "dark" | "light";
-
-export interface ReleaseInfo {
-  version: string;
-  downloadUrl: string;
-  releasePageUrl: string;
-  sizeLabel: string;
-  stars: number | null;
-  totalDownloads: number | null;
-  loadingStats: boolean;
-}
 
 interface MyDeviceContextValue {
   lang: Lang;
@@ -24,22 +17,18 @@ interface MyDeviceContextValue {
   release: ReleaseInfo;
 }
 
-const DEFAULT_RELEASE: ReleaseInfo = {
-  version: "v3.0.1",
-  downloadUrl: "https://github.com/mosyahi/mydevice/releases/latest",
-  releasePageUrl: "https://github.com/mosyahi/mydevice/releases",
-  sizeLabel: "~3.7 MB",
-  stars: null,
-  totalDownloads: null,
-  loadingStats: true,
-};
-
 const MyDeviceContext = createContext<MyDeviceContextValue | null>(null);
 
-export function MyDeviceProvider({ children }: { children: React.ReactNode }) {
+export function MyDeviceProvider({
+  children,
+  initialRelease = FALLBACK_RELEASE,
+}: {
+  children: React.ReactNode;
+  initialRelease?: ReleaseInfo;
+}) {
   const [lang, setLangState] = useState<Lang>("id");
   const [theme, setTheme] = useState<Theme>("dark");
-  const [release, setRelease] = useState<ReleaseInfo>(DEFAULT_RELEASE);
+  const [release, setRelease] = useState<ReleaseInfo>(initialRelease);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("mydevice_web_lang") as Lang | null;
@@ -54,81 +43,25 @@ export function MyDeviceProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let cancelled = false;
 
-    async function fetchGitHubStats() {
-      try {
-        const [repoRes, releasesRes] = await Promise.all([
-          fetch("https://api.github.com/repos/mosyahi/mydevice"),
-          fetch("https://api.github.com/repos/mosyahi/mydevice/releases?per_page=30"),
-        ]);
-
-        const repoData = repoRes.ok ? await repoRes.json() : null;
-        const releasesData = releasesRes.ok ? await releasesRes.json() : null;
-
-        if (cancelled) return;
-
-        const stars =
-          typeof repoData?.stargazers_count === "number" ? repoData.stargazers_count : null;
-
-        let totalDownloads: number | null = null;
-        let version = DEFAULT_RELEASE.version;
-        let downloadUrl = DEFAULT_RELEASE.downloadUrl;
-        let releasePageUrl = DEFAULT_RELEASE.releasePageUrl;
-        let sizeLabel = DEFAULT_RELEASE.sizeLabel;
-
-        if (Array.isArray(releasesData) && releasesData.length > 0) {
-          totalDownloads = releasesData.reduce(
-            (sum: number, rel: { assets?: { download_count?: number }[] }) => {
-              const assets = Array.isArray(rel.assets) ? rel.assets : [];
-              return (
-                sum +
-                assets.reduce(
-                  (aSum: number, asset: { download_count?: number }) =>
-                    aSum + (typeof asset.download_count === "number" ? asset.download_count : 0),
-                  0
-                )
-              );
-            },
-            0
-          );
-
-          const latest = releasesData[0];
-          if (latest?.tag_name) version = latest.tag_name;
-          if (latest?.html_url) releasePageUrl = latest.html_url;
-
-          const latestAssets = Array.isArray(latest?.assets) ? latest.assets : [];
-          const exeAsset = latestAssets.find(
-            (a: { name?: string; browser_download_url?: string; size?: number }) =>
-              typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe")
-          );
-
-          if (exeAsset?.browser_download_url) {
-            downloadUrl = exeAsset.browser_download_url;
-          } else if (latest?.html_url) {
-            downloadUrl = latest.html_url;
-          }
-
-          if (exeAsset?.size) {
-            sizeLabel = `${(exeAsset.size / (1024 * 1024)).toFixed(1)} MB`;
-          }
-        }
-
+    // Refresh via same-origin cached API route (avoids mobile CGNAT GitHub rate limits)
+    fetch("/api/github-stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ReleaseInfo | null) => {
+        if (cancelled || !data) return;
         setRelease({
-          version,
-          downloadUrl,
-          releasePageUrl,
-          sizeLabel,
-          stars,
-          totalDownloads,
+          ...data,
+          stars: typeof data.stars === "number" ? data.stars : FALLBACK_RELEASE.stars,
+          totalDownloads:
+            typeof data.totalDownloads === "number"
+              ? data.totalDownloads
+              : FALLBACK_RELEASE.totalDownloads,
           loadingStats: false,
         });
-      } catch {
-        if (!cancelled) {
-          setRelease((prev) => ({ ...prev, loadingStats: false }));
-        }
-      }
-    }
+      })
+      .catch(() => {
+        // Keep initial SSR / verified fallback silently
+      });
 
-    fetchGitHubStats();
     return () => {
       cancelled = true;
     };
