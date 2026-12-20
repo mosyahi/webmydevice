@@ -28,7 +28,7 @@ const SITE_URL = "https://mydevice.mosyahi.my.id";
 export const metadata: Metadata = {
   title: "MyDevice — Lightweight Windows System Monitor, Cleaner & Security Center",
   description:
-    "Download MyDevice for Windows 10/11 x64. Built with Rust & Tauri v2 (~3.7 MB installer, ~18 MB RAM, 0% telemetry, MIT Open Source). Monitor hardware, clean dev caches safely, and audit security locally.",
+    "Download MyDevice for Windows 10/11 x64. Built with Rust & Tauri v2 (~4 MB installer, ~18 MB RAM, 0% telemetry, MIT Open Source). Monitor hardware, clean dev caches safely, and audit security locally.",
   keywords: [
     "MyDevice",
     "Windows system monitor",
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MyDevice — Lightweight Windows System Monitor, Cleaner & Security Center",
     description:
-      "Built with Rust & Tauri v2 (~3.7 MB installer, ~18 MB RAM, 0% telemetry, MIT Open Source).",
+      "Built with Rust & Tauri v2 (~4 MB installer, ~18 MB RAM, 0% telemetry, MIT Open Source).",
     images: ["/screenshots/dashboard.png"],
   },
 };

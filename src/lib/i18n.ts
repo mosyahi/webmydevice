@@ -15,10 +15,10 @@ export const MYDEVICE_COPY = {
       titleLine1: "Utilitas Windows",
       titleAccent: "ringan, cepat & lokal.",
       subtitle:
-        "Pantau hardware secara real-time, bersihkan cache aman & developer, pindai file duplikat dengan BLAKE3, dan audit keamanan PC Anda — semuanya dalam installer native ~3.7 MB tanpa iklan atau telemetri.",
+        "Pantau hardware secara real-time, bersihkan cache aman & developer, pindai file duplikat dengan BLAKE3, dan audit keamanan PC Anda — semuanya dalam installer native ~4 MB tanpa iklan atau telemetri.",
       ctaDownload: "Unduh untuk Windows",
       ctaGithub: "Kode Sumber GitHub",
-      ctaNote: "Gratis · Lisensi MIT · Installer NSIS (~3.7 MB) · Tanpa Akun",
+      ctaNote: "Gratis · Lisensi MIT · Installer NSIS (~4 MB) · Tanpa Akun",
       githubStats: {
         starsLabel: "Bintang GitHub",
         downloadsLabel: "Total Unduhan",
@@ -120,7 +120,7 @@ export const MYDEVICE_COPY = {
         {
           title: "Ukuran Installer (Lebih Kecil Lebih Baik)",
           items: [
-            { name: "MyDevice (Rust + Tauri v2)", value: "~3.7 MB", pct: 4, featured: true },
+            { name: "MyDevice (Rust + Tauri v2)", value: "~4 MB", pct: 4, featured: true },
             { name: "Cleaner Komersial", value: "40 – 90 MB", pct: 55, featured: false },
             { name: "Utilitas Electron", value: "80 – 150 MB", pct: 95, featured: false },
           ],
@@ -149,7 +149,7 @@ export const MYDEVICE_COPY = {
         "Utilitas Electron",
       ],
       rows: [
-        ["Ukuran Installer", "~4.13 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
+        ["Ukuran Installer", "~4 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
         ["Ruang Disk Terpasang", "~9 MB", "120 – 280 MB", "250 – 450 MB"],
         ["Penggunaan Idle CPU", "~0.1 – 0.3% (Win32/PDH)", "1 – 5% + services", "1 – 4%"],
         ["RAM di Tray (Background)", "~18 MB (Auto-Trim)", "100 – 300 MB", "180 – 450 MB"],
@@ -192,7 +192,7 @@ export const MYDEVICE_COPY = {
     },
     ctaBottom: {
       title: "Ringankan Windows Anda hari ini.",
-      subtitle: "Unduh installer native ~3.7 MB langsung dari GitHub Releases resmi.",
+      subtitle: "Unduh installer native ~4 MB langsung dari GitHub Releases resmi.",
       button: "Unduh MyDevice",
       allReleases: "Changelog & Rilis",
     },
@@ -215,10 +215,10 @@ export const MYDEVICE_COPY = {
       titleLine1: "Windows utility,",
       titleAccent: "lean, fast & local.",
       subtitle:
-        "Monitor hardware live, purge aged & developer caches safely, scan duplicates with BLAKE3, and audit local PC security — all inside a ~3.7 MB native installer with zero ads or telemetry.",
+        "Monitor hardware live, purge aged & developer caches safely, scan duplicates with BLAKE3, and audit local PC security — all inside a ~4 MB native installer with zero ads or telemetry.",
       ctaDownload: "Download for Windows",
       ctaGithub: "GitHub Source",
-      ctaNote: "Free · MIT License · NSIS Installer (~3.7 MB) · No Account",
+      ctaNote: "Free · MIT License · NSIS Installer (~4 MB) · No Account",
       githubStats: {
         starsLabel: "GitHub Stars",
         downloadsLabel: "Total Downloads",
@@ -320,7 +320,7 @@ export const MYDEVICE_COPY = {
         {
           title: "Installer Size (Smaller is Better)",
           items: [
-            { name: "MyDevice (Rust + Tauri v2)", value: "~3.7 MB", pct: 4, featured: true },
+            { name: "MyDevice (Rust + Tauri v2)", value: "~4 MB", pct: 4, featured: true },
             { name: "Commercial Cleaners", value: "40 – 90 MB", pct: 55, featured: false },
             { name: "Electron Utilities", value: "80 – 150 MB", pct: 95, featured: false },
           ],
@@ -349,7 +349,7 @@ export const MYDEVICE_COPY = {
         "Electron Utilities",
       ],
       rows: [
-        ["Installer Size", "~4.13 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
+        ["Installer Size", "~4 MB (NSIS, LTO)", "40 – 90 MB", "80 – 150 MB"],
         ["Installed Disk Footprint", "~9 MB", "120 – 280 MB", "250 – 450 MB"],
         ["Idle CPU Usage", "~0.1 – 0.3% (Win32/PDH)", "1 – 5% + services", "1 – 4%"],
         ["Background RAM (Tray)", "~18 MB (Auto-Trim)", "100 – 300 MB", "180 – 450 MB"],
@@ -392,7 +392,7 @@ export const MYDEVICE_COPY = {
     },
     ctaBottom: {
       title: "Make Windows feel lighter today.",
-      subtitle: "Grab the ~3.7 MB native installer straight from official GitHub Releases.",
+      subtitle: "Grab the ~4 MB native installer straight from official GitHub Releases.",
       button: "Download MyDevice",
       allReleases: "Changelog & Releases",
     },
