@@ -48,7 +48,7 @@ export function FaqAndFooter() {
                 </p>
 
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-white/[0.03] p-3">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-3">
                     <div className="flex items-center gap-1.5 font-display text-lg font-bold text-amber-400">
                       <Star className="h-4 w-4 fill-amber-400" />
                       <span>
@@ -59,7 +59,7 @@ export function FaqAndFooter() {
                       {statsLabels.starsLabel}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-white/[0.03] p-3">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-3">
                     <div className="flex items-center gap-1.5 font-display text-lg font-bold text-sky-400">
                       <Download className="h-4 w-4" />
                       <span>
@@ -79,7 +79,7 @@ export function FaqAndFooter() {
                     href="https://github.com/mosyahi/mydevice"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-1.5 text-xs font-medium transition hover:border-orange-400/50"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-3 py-1.5 text-xs font-medium transition hover:border-orange-400/50"
                   >
                     <Github className="h-3.5 w-3.5" />
                     GitHub
@@ -95,7 +95,7 @@ export function FaqAndFooter() {
                   </a>
                   <a
                     href="https://mosyahi.my.id"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-sky-400 transition hover:border-sky-400/50"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-3 py-1.5 font-mono text-xs text-sky-400 transition hover:border-sky-400/50"
                   >
                     mosyahi.my.id
                     <ArrowUpRight className="h-3.5 w-3.5" />

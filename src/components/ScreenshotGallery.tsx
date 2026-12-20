@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Maximize2, X } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
+import { ImageLightbox } from "./ImageLightbox";
 
 export function ScreenshotGallery() {
   const { lang } = useMyDevice();
@@ -96,19 +97,19 @@ export function ScreenshotGallery() {
                 transition={{ duration: 0.25 }}
                 className="acrylic-panel overflow-hidden rounded-2xl p-2.5 sm:p-3.5"
               >
-                <div className="group relative overflow-hidden rounded-xl border border-white/10">
+                <div className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white">
                   <img
                     src={current.src}
                     alt={current.label}
                     onClick={() => setZoomed(true)}
-                    className="w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.01]"
+                    className="w-full scale-[1.015] cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.022]"
                   />
                   <button
                     type="button"
                     onClick={() => setZoomed(true)}
                     className="acrylic-panel absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] text-[var(--text-primary)]"
                   >
-                    <Maximize2 className="h-3.5 w-3.5 text-orange-400" />
+                    <Maximize2 className="h-3.5 w-3.5 text-orange-500" />
                     {copy.zoomHint}
                   </button>
                 </div>
@@ -128,32 +129,12 @@ export function ScreenshotGallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {zoomed && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomed(false)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
-          >
-            <button
-              type="button"
-              onClick={() => setZoomed(false)}
-              className="absolute top-5 right-5 rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20"
-              aria-label="Close zoom"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={current.src}
-              alt={current.label}
-              className="max-h-[90vh] max-w-[95vw] rounded-xl border border-white/15 shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ImageLightbox
+        open={zoomed}
+        src={current.src}
+        alt={current.label}
+        onClose={() => setZoomed(false)}
+      />
     </section>
   );
 }

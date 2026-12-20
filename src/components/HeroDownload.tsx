@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Cpu,
   Download,
@@ -10,10 +10,10 @@ import {
   ShieldCheck,
   Star,
   Terminal,
-  X,
 } from "lucide-react";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
+import { ImageLightbox } from "./ImageLightbox";
 
 export function HeroDownload() {
   const { lang, release } = useMyDevice();
@@ -177,7 +177,7 @@ export function HeroDownload() {
 
           {/* Windows 11 Fluent Window */}
           <div className="acrylic-panel overflow-hidden rounded-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-black/20 px-4 py-2.5">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-tint)] px-4 py-2.5">
               <div className="flex items-center gap-2">
                 <img src="/logo.png" alt="" className="h-4 w-4 rounded object-contain" />
                 <span className="font-mono text-[11px] text-[var(--text-secondary)]">
@@ -193,18 +193,20 @@ export function HeroDownload() {
             </div>
 
             <div className="group relative p-2">
-              <img
-                src="/screenshots/dashboard.png"
-                alt="MyDevice Windows 11 System Overview"
-                onClick={() => setZoomed(true)}
-                className="w-full cursor-zoom-in rounded-xl border border-white/10 object-cover transition duration-300 group-hover:brightness-105"
-              />
+              <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white">
+                <img
+                  src="/screenshots/dashboard.png"
+                  alt="MyDevice Windows 11 System Overview"
+                  onClick={() => setZoomed(true)}
+                  className="w-full scale-[1.015] cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.022]"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => setZoomed(true)}
                 className="acrylic-panel absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] opacity-90 transition hover:opacity-100"
               >
-                <Maximize2 className="h-3.5 w-3.5 text-orange-400" />
+                <Maximize2 className="h-3.5 w-3.5 text-orange-500" />
                 Zoom
               </button>
             </div>
@@ -212,32 +214,12 @@ export function HeroDownload() {
         </motion.div>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {zoomed && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomed(false)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
-          >
-            <button
-              type="button"
-              onClick={() => setZoomed(false)}
-              className="absolute top-5 right-5 rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20"
-              aria-label="Close zoom"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src="/screenshots/dashboard.png"
-              alt="MyDevice Dashboard Zoom"
-              className="max-h-[90vh] max-w-[95vw] rounded-xl border border-white/15 shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ImageLightbox
+        open={zoomed}
+        src="/screenshots/dashboard.png"
+        alt="MyDevice Dashboard Zoom"
+        onClose={() => setZoomed(false)}
+      />
     </section>
   );
 }

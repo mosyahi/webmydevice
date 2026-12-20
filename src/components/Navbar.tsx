@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, Moon, Star, Sun, X } from "lucide-react";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
@@ -10,9 +10,6 @@ export function Navbar() {
   const { lang, setLang, theme, toggleTheme, release } = useMyDevice();
   const copy = MYDEVICE_COPY[lang].nav;
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   const links = [
     { href: "#tour", label: copy.tour },
@@ -27,12 +24,6 @@ export function Navbar() {
 
   return (
     <header className="acrylic-bar sticky top-0 z-50 w-full border-b">
-      {/* Subtle Copper-to-Azure bottom scroll indicator */}
-      <motion.div
-        style={{ scaleX }}
-        className="absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-orange-500 via-amber-400 to-sky-400"
-      />
-
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Brand */}
         <div className="flex items-center gap-3">
@@ -81,7 +72,7 @@ export function Navbar() {
               href="https://github.com/mosyahi/mydevice"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-orange-400/50 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-orange-400/50 hover:text-[var(--text-primary)]"
               aria-label="GitHub Stars"
             >
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -91,7 +82,7 @@ export function Navbar() {
               href={release.releasePageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-sky-400/50 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-sky-400/50 hover:text-[var(--text-primary)]"
               aria-label="Total GitHub Downloads"
             >
               <Download className="h-3.5 w-3.5 text-sky-400" />
@@ -99,7 +90,7 @@ export function Navbar() {
             </a>
           </div>
 
-          <div className="flex items-center rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] p-0.5 font-mono text-[11px]">
+          <div className="flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] p-0.5 font-mono text-[11px]">
             {(["id", "en"] as const).map((code) => (
               <button
                 key={code}
@@ -119,7 +110,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? (
@@ -142,7 +133,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] text-[var(--text-secondary)] md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] text-[var(--text-secondary)] md:hidden"
             aria-label="Toggle menu"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -176,7 +167,7 @@ export function Navbar() {
                   href="https://github.com/mosyahi/mydevice"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2 font-mono text-xs text-[var(--text-secondary)]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-3 py-2 font-mono text-xs text-[var(--text-secondary)]"
                 >
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   <span>{starsLabel}</span>
@@ -185,7 +176,7 @@ export function Navbar() {
                   href={release.releasePageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-white/[0.04] px-3 py-2 font-mono text-xs text-[var(--text-secondary)]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-3 py-2 font-mono text-xs text-[var(--text-secondary)]"
                 >
                   <Download className="h-3.5 w-3.5 text-sky-400" />
                   <span>{downloadsLabel}</span>

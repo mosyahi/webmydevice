@@ -59,7 +59,7 @@ export function FeaturesBento() {
                       {item.tag}
                     </span>
                   </div>
-                  <span className="rounded-md border border-[var(--border-subtle)] bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
+                  <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--pill-bg)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]">
                     {item.metric}
                   </span>
                 </div>

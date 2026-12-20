@@ -51,7 +51,7 @@ export function BenchmarkSection() {
                       </span>
                       <span className="font-mono text-xs font-medium">{item.value}</span>
                     </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--track-bg)]">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${item.pct}%` }}
@@ -87,11 +87,11 @@ export function BenchmarkSection() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] border-collapse text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[var(--border-subtle)] bg-black/25 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border-subtle)] bg-[var(--surface-tint)] font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                   <th className="sticky left-0 z-10 min-w-[180px] border-r border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-4 sm:min-w-[220px] sm:px-5">
                     {copy.tableHeaders[0]}
                   </th>
-                  <th className="min-w-[220px] border-r border-orange-500/20 bg-orange-500/12 px-4 py-4 text-orange-400 sm:px-5">
+                  <th className="min-w-[220px] border-r border-orange-500/25 bg-[var(--highlight-head-bg)] px-4 py-4 text-[var(--highlight-text)] sm:px-5">
                     <span className="inline-flex items-center gap-2">
                       {copy.tableHeaders[1]}
                       <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[9px] font-bold text-white">
@@ -116,7 +116,7 @@ export function BenchmarkSection() {
                     <td className="sticky left-0 z-10 border-r border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 font-medium text-[var(--text-primary)] sm:px-5">
                       {row[0]}
                     </td>
-                    <td className="border-r border-orange-500/15 bg-orange-500/[0.07] px-4 py-3.5 font-semibold text-orange-300 sm:px-5">
+                    <td className="border-r border-orange-500/20 bg-[var(--highlight-cell-bg)] px-4 py-3.5 font-semibold text-[var(--highlight-text)] sm:px-5">
                       <span className="inline-flex items-start gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                         <span>{row[1]}</span>

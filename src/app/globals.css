@@ -22,24 +22,36 @@
   --text-muted: #a1a1aa;
   --accent-copper: #f97316;
   --accent-azure: #38bdf8;
+  --surface-tint: rgba(0, 0, 0, 0.25);
+  --pill-bg: rgba(255, 255, 255, 0.05);
+  --track-bg: rgba(255, 255, 255, 0.1);
+  --highlight-text: #fdba74;
+  --highlight-cell-bg: rgba(249, 115, 22, 0.08);
+  --highlight-head-bg: rgba(249, 115, 22, 0.14);
   --orb-opacity: 0.42;
 }
 
 [data-theme="light"] {
   --bg-primary: #f6f6f3;
-  --bg-elevated: #ffffff;
-  --acrylic-bar-bg: rgba(246, 246, 243, 0.78);
-  --acrylic-card-bg: rgba(255, 255, 255, 0.68);
-  --acrylic-card-hover: rgba(255, 255, 255, 0.84);
-  --acrylic-panel-bg: rgba(255, 255, 255, 0.74);
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.15);
-  --inner-highlight: rgba(255, 255, 255, 0.92);
+  --bg-elevated: #f1f0ec;
+  --acrylic-bar-bg: rgba(246, 246, 243, 0.82);
+  --acrylic-card-bg: rgba(255, 255, 255, 0.72);
+  --acrylic-card-hover: rgba(255, 255, 255, 0.88);
+  --acrylic-panel-bg: rgba(255, 255, 255, 0.8);
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --inner-highlight: rgba(255, 255, 255, 0.96);
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #52525b;
   --accent-copper: #ea580c;
   --accent-azure: #0284c7;
+  --surface-tint: rgba(15, 23, 42, 0.045);
+  --pill-bg: rgba(15, 23, 42, 0.05);
+  --track-bg: rgba(15, 23, 42, 0.1);
+  --highlight-text: #c2410c;
+  --highlight-cell-bg: rgba(234, 88, 12, 0.07);
+  --highlight-head-bg: rgba(234, 88, 12, 0.14);
   --orb-opacity: 0.55;
 }
 
