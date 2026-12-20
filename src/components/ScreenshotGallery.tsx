@@ -8,20 +8,20 @@ import { useMyDevice } from "./MyDeviceProvider";
 
 export function ScreenshotGallery() {
   const { lang } = useMyDevice();
-  const copy = MYDEVICE_COPY[lang].screenshots;
+  const copy = MYDEVICE_COPY[lang].tour;
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
 
   const current = copy.items[activeIdx];
 
   return (
-    <section id="screenshots" className="relative scroll-mt-24 py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="font-mono text-xs font-semibold tracking-[0.22em] text-emerald-400">
+    <section id="tour" className="relative z-10 scroll-mt-20 py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-orange-400">
             {copy.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
             {copy.title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
@@ -29,8 +29,8 @@ export function ScreenshotGallery() {
           </p>
         </div>
 
-        {/* Interactive Tabs */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        {/* Mobile: Horizontal Scrollable Pills */}
+        <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2 lg:hidden">
           {copy.items.map((item, idx) => {
             const active = idx === activeIdx;
             return (
@@ -38,60 +38,93 @@ export function ScreenshotGallery() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
                   active
-                    ? "text-white"
-                    : "border border-[var(--border-subtle)] bg-white/[0.03] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "border-orange-500 bg-orange-500 text-white"
+                    : "acrylic-card text-[var(--text-secondary)]"
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="screenshot-tab"
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/20"
-                  />
-                )}
                 {item.label}
               </button>
             );
           })}
         </div>
 
-        {/* Active Screenshot Stage */}
-        <div className="mt-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 14, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.985 }}
-              transition={{ duration: 0.3 }}
-              className="glass-card overflow-hidden rounded-3xl p-3 sm:p-4"
-            >
-              <div className="group relative overflow-hidden rounded-2xl border border-white/10">
-                <img
-                  src={current.src}
-                  alt={current.label}
-                  onClick={() => setZoomed(true)}
-                  className="w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-[1.01]"
-                />
+        {/* Desktop: 12-Col Split App Tour */}
+        <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-12 lg:items-start">
+          {/* Left 5 cols: Clickable Module Rows */}
+          <div className="hidden space-y-2.5 lg:col-span-5 lg:block">
+            {copy.items.map((item, idx) => {
+              const active = idx === activeIdx;
+              return (
                 <button
+                  key={item.id}
                   type="button"
-                  onClick={() => setZoomed(true)}
-                  className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-xl bg-black/65 px-3 py-1.5 font-mono text-[11px] text-white backdrop-blur-md border border-white/15 transition hover:bg-black/85"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`relative w-full overflow-hidden rounded-xl p-4 text-left transition ${
+                    active
+                      ? "acrylic-panel border-orange-400/50"
+                      : "acrylic-card opacity-80 hover:opacity-100"
+                  }`}
                 >
-                  <Maximize2 className="h-3.5 w-3.5 text-emerald-400" />
-                  Zoom
+                  {active && (
+                    <span className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-orange-400 to-sky-400" />
+                  )}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-base font-bold">{item.label}</span>
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 font-mono text-[11px] text-orange-400">{item.short}</div>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {item.desc}
+                  </p>
                 </button>
-              </div>
-              <div className="mt-4 flex flex-col justify-between gap-2 px-2 pb-1 sm:flex-row sm:items-center">
-                <h3 className="font-display text-lg font-bold">{current.label}</h3>
-                <p className="max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-right sm:text-sm">
-                  {current.desc}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              );
+            })}
+          </div>
+
+          {/* Right 7 cols: Sticky Acrylic Screenshot Stage */}
+          <div className="lg:sticky lg:top-24 lg:col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="acrylic-panel overflow-hidden rounded-2xl p-2.5 sm:p-3.5"
+              >
+                <div className="group relative overflow-hidden rounded-xl border border-white/10">
+                  <img
+                    src={current.src}
+                    alt={current.label}
+                    onClick={() => setZoomed(true)}
+                    className="w-full cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.01]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setZoomed(true)}
+                    className="acrylic-panel absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] text-[var(--text-primary)]"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5 text-orange-400" />
+                    {copy.zoomHint}
+                  </button>
+                </div>
+
+                <div className="mt-3.5 flex flex-col gap-1 px-1 pb-1 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h3 className="font-display text-base font-bold">{current.label}</h3>
+                    <span className="font-mono text-[11px] text-sky-400">{current.short}</span>
+                  </div>
+                  <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] lg:hidden">
+                    {current.desc}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 
@@ -108,7 +141,7 @@ export function ScreenshotGallery() {
             <button
               type="button"
               onClick={() => setZoomed(false)}
-              className="absolute top-5 right-5 rounded-xl bg-white/10 p-2.5 text-white hover:bg-white/20"
+              className="absolute top-5 right-5 rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20"
               aria-label="Close zoom"
             >
               <X className="h-5 w-5" />
@@ -116,7 +149,7 @@ export function ScreenshotGallery() {
             <img
               src={current.src}
               alt={current.label}
-              className="max-h-[90vh] max-w-[95vw] rounded-2xl border border-white/15 shadow-2xl"
+              className="max-h-[90vh] max-w-[95vw] rounded-xl border border-white/15 shadow-2xl"
             />
           </motion.div>
         )}

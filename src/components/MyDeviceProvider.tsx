@@ -11,6 +11,9 @@ export interface ReleaseInfo {
   downloadUrl: string;
   releasePageUrl: string;
   sizeLabel: string;
+  stars: number | null;
+  totalDownloads: number | null;
+  loadingStats: boolean;
 }
 
 interface MyDeviceContextValue {
@@ -26,6 +29,9 @@ const DEFAULT_RELEASE: ReleaseInfo = {
   downloadUrl: "https://github.com/mosyahi/mydevice/releases/latest",
   releasePageUrl: "https://github.com/mosyahi/mydevice/releases",
   sizeLabel: "~3.7 MB",
+  stars: null,
+  totalDownloads: null,
+  loadingStats: true,
 };
 
 const MyDeviceContext = createContext<MyDeviceContextValue | null>(null);
@@ -46,30 +52,86 @@ export function MyDeviceProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Live fetch latest release metadata from GitHub Releases API (graceful fallback)
-    fetch("https://api.github.com/repos/mosyahi/mydevice/releases/latest")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data || !data.tag_name) return;
-        const assets = Array.isArray(data.assets) ? data.assets : [];
-        const exeAsset = assets.find(
-          (a: { name?: string; browser_download_url?: string; size?: number }) =>
-            typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe")
-        );
-        const sizeMb = exeAsset?.size
-          ? `${(exeAsset.size / (1024 * 1024)).toFixed(1)} MB`
-          : "~3.7 MB";
+    let cancelled = false;
+
+    async function fetchGitHubStats() {
+      try {
+        const [repoRes, releasesRes] = await Promise.all([
+          fetch("https://api.github.com/repos/mosyahi/mydevice"),
+          fetch("https://api.github.com/repos/mosyahi/mydevice/releases?per_page=30"),
+        ]);
+
+        const repoData = repoRes.ok ? await repoRes.json() : null;
+        const releasesData = releasesRes.ok ? await releasesRes.json() : null;
+
+        if (cancelled) return;
+
+        const stars =
+          typeof repoData?.stargazers_count === "number" ? repoData.stargazers_count : null;
+
+        let totalDownloads: number | null = null;
+        let version = DEFAULT_RELEASE.version;
+        let downloadUrl = DEFAULT_RELEASE.downloadUrl;
+        let releasePageUrl = DEFAULT_RELEASE.releasePageUrl;
+        let sizeLabel = DEFAULT_RELEASE.sizeLabel;
+
+        if (Array.isArray(releasesData) && releasesData.length > 0) {
+          totalDownloads = releasesData.reduce(
+            (sum: number, rel: { assets?: { download_count?: number }[] }) => {
+              const assets = Array.isArray(rel.assets) ? rel.assets : [];
+              return (
+                sum +
+                assets.reduce(
+                  (aSum: number, asset: { download_count?: number }) =>
+                    aSum + (typeof asset.download_count === "number" ? asset.download_count : 0),
+                  0
+                )
+              );
+            },
+            0
+          );
+
+          const latest = releasesData[0];
+          if (latest?.tag_name) version = latest.tag_name;
+          if (latest?.html_url) releasePageUrl = latest.html_url;
+
+          const latestAssets = Array.isArray(latest?.assets) ? latest.assets : [];
+          const exeAsset = latestAssets.find(
+            (a: { name?: string; browser_download_url?: string; size?: number }) =>
+              typeof a.name === "string" && a.name.toLowerCase().endsWith(".exe")
+          );
+
+          if (exeAsset?.browser_download_url) {
+            downloadUrl = exeAsset.browser_download_url;
+          } else if (latest?.html_url) {
+            downloadUrl = latest.html_url;
+          }
+
+          if (exeAsset?.size) {
+            sizeLabel = `${(exeAsset.size / (1024 * 1024)).toFixed(1)} MB`;
+          }
+        }
 
         setRelease({
-          version: data.tag_name,
-          downloadUrl: exeAsset?.browser_download_url || data.html_url || DEFAULT_RELEASE.downloadUrl,
-          releasePageUrl: data.html_url || DEFAULT_RELEASE.releasePageUrl,
-          sizeLabel: sizeMb,
+          version,
+          downloadUrl,
+          releasePageUrl,
+          sizeLabel,
+          stars,
+          totalDownloads,
+          loadingStats: false,
         });
-      })
-      .catch(() => {
-        // Keep default fallback silently
-      });
+      } catch {
+        if (!cancelled) {
+          setRelease((prev) => ({ ...prev, loadingStats: false }));
+        }
+      }
+    }
+
+    fetchGitHubStats();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

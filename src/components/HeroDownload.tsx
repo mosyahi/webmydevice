@@ -1,150 +1,243 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Cpu, Download, Github, ShieldCheck, Zap } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Cpu,
+  Download,
+  Github,
+  Maximize2,
+  ShieldCheck,
+  Star,
+  Terminal,
+  X,
+} from "lucide-react";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
 
 export function HeroDownload() {
   const { lang, release } = useMyDevice();
   const copy = MYDEVICE_COPY[lang].hero;
+  const [zoomed, setZoomed] = useState(false);
+
+  const starsValue = release.loadingStats
+    ? copy.githubStats.loading
+    : release.stars !== null
+      ? release.stars.toLocaleString()
+      : "—";
+
+  const downloadsValue = release.loadingStats
+    ? copy.githubStats.loading
+    : release.totalDownloads !== null
+      ? release.totalDownloads.toLocaleString()
+      : "—";
 
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28 bg-grid-pattern">
-      {/* Ambient Emerald / Teal Aurora */}
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/18 blur-[130px]" />
-      <div className="pointer-events-none absolute top-40 right-1/6 h-[300px] w-[300px] rounded-full bg-cyan-500/14 blur-[110px]" />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-xs text-emerald-300"
-        >
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          {copy.badge}
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mt-6 max-w-4xl font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl"
-        >
-          {copy.titleLine1}{" "}
-          <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-            {copy.titleAccent}
-          </span>{" "}
-          <span className="block mt-1">{copy.titleLine2}</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.2 }}
-          className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-lg"
-        >
-          {copy.subtitle}
-        </motion.p>
-
-        {/* Primary Download CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.3 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-        >
-          <a
-            href={release.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-7 py-4 text-sm font-bold text-white shadow-2xl shadow-emerald-500/30 transition hover:scale-[1.02] hover:shadow-emerald-500/45"
-          >
-            <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            <span>
-              {copy.ctaDownload} ({release.version})
-            </span>
-            <span className="rounded-lg bg-black/20 px-2 py-0.5 font-mono text-[11px]">
-              {release.sizeLabel}
-            </span>
-          </a>
-
-          <a
-            href="https://github.com/mosyahi/mydevice"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-card inline-flex items-center gap-2 rounded-2xl px-6 py-4 text-sm font-semibold transition hover:border-emerald-400/50"
-          >
-            <Github className="h-4 w-4" />
-            {copy.ctaGithub}
-          </a>
-        </motion.div>
-
-        <p className="mt-4 font-mono text-xs text-[var(--text-muted)]">{copy.ctaNote}</p>
-
-        {/* Live Metrics Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4"
-        >
-          {copy.stats.map((s) => (
-            <div key={s.label} className="glass-card rounded-2xl p-4">
-              <div className="font-display text-2xl font-bold text-emerald-400">{s.value}</div>
-              <div className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">{s.label}</div>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Hero App Window Showcase */}
-        <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto mt-14 max-w-5xl"
-        >
-          {/* Floating Telemetry Badges */}
+    <section id="top" className="relative z-10 py-14 sm:py-20 lg:py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Left Column: Editorial Split Copy */}
+        <div className="lg:col-span-6">
           <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="glass-panel absolute -top-5 -left-2 z-20 hidden items-center gap-2 rounded-2xl px-3.5 py-2 text-xs shadow-xl lg:flex"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="acrylic-card inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
           >
-            <Cpu className="h-4 w-4 text-emerald-400" />
-            <span className="font-mono">Idle CPU: 0.2%</span>
+            <Terminal className="h-3.5 w-3.5 text-orange-400" />
+            <span>{copy.badge}</span>
           </motion.div>
 
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
-            className="glass-panel absolute -bottom-5 -right-2 z-20 hidden items-center gap-2 rounded-2xl px-3.5 py-2 text-xs shadow-xl lg:flex"
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl"
           >
-            <ShieldCheck className="h-4 w-4 text-cyan-400" />
-            <span className="font-mono">100% Local · Zero Telemetry</span>
-          </motion.div>
+            {copy.titleLine1}{" "}
+            <span className="block bg-gradient-to-r from-orange-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
+              {copy.titleAccent}
+            </span>
+          </motion.h1>
 
-          <div className="glass-card overflow-hidden rounded-3xl p-2 sm:p-3 shadow-[0_30px_90px_rgba(16,185,129,0.18)] border border-emerald-400/25">
-            <div className="mb-2 flex items-center justify-between px-3 py-1.5 font-mono text-[11px] text-[var(--text-muted)]">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              </div>
-              <span className="flex items-center gap-1.5 text-emerald-300">
-                <Zap className="h-3 w-3" />
-                mydevice.exe — {release.version}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16 }}
+            className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-lg"
+          >
+            {copy.subtitle}
+          </motion.p>
+
+          {/* Primary Actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24 }}
+            className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+          >
+            <a
+              href={release.downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:-translate-y-0.5 hover:shadow-orange-500/40"
+            >
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              <span>
+                {copy.ctaDownload} {release.version}
               </span>
-              <span>Win32 / Rust</span>
+              <span className="rounded-md bg-black/20 px-2 py-0.5 font-mono text-[11px]">
+                {release.sizeLabel}
+              </span>
+            </a>
+
+            <a
+              href="https://github.com/mosyahi/mydevice"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="acrylic-card inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-sky-400/50"
+            >
+              <Github className="h-4 w-4" />
+              {copy.ctaGithub}
+            </a>
+          </motion.div>
+
+          <p className="mt-3.5 font-mono text-[11px] text-[var(--text-muted)]">{copy.ctaNote}</p>
+
+          {/* Sleek Live GitHub & Trust Stats Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.32 }}
+            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
+          >
+            <a
+              href="https://github.com/mosyahi/mydevice"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="acrylic-card rounded-xl p-3.5 transition hover:border-amber-400/45"
+            >
+              <div className="flex items-center gap-1.5 font-display text-xl font-bold text-amber-400">
+                <Star className="h-4 w-4 fill-amber-400" />
+                <span>{starsValue}</span>
+              </div>
+              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                {copy.githubStats.starsLabel}
+              </div>
+            </a>
+
+            <a
+              href={release.releasePageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="acrylic-card rounded-xl p-3.5 transition hover:border-sky-400/45"
+            >
+              <div className="flex items-center gap-1.5 font-display text-xl font-bold text-sky-400">
+                <Download className="h-4 w-4" />
+                <span>{downloadsValue}</span>
+              </div>
+              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                {copy.githubStats.downloadsLabel}
+              </div>
+            </a>
+
+            <div className="acrylic-card rounded-xl p-3.5">
+              <div className="font-display text-xl font-bold text-[var(--text-primary)]">MIT</div>
+              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                {copy.githubStats.licenseLabel}
+              </div>
             </div>
-            <img
-              src="/screenshots/dashboard.png"
-              alt="MyDevice Windows System Overview Dashboard"
-              className="w-full rounded-2xl border border-white/10 object-cover"
-            />
+
+            <div className="acrylic-card rounded-xl p-3.5">
+              <div className="font-display text-xl font-bold text-orange-400">0%</div>
+              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                {copy.githubStats.telemetryLabel}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Layered Windows 11 Acrylic Window Frame */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
+          className="relative lg:col-span-6"
+        >
+          {/* Floating Acrylic telemetry chip — top left */}
+          <div className="acrylic-panel absolute -top-4 left-4 z-20 hidden items-center gap-2 rounded-xl px-3.5 py-2 text-xs shadow-xl sm:flex">
+            <Cpu className="h-4 w-4 text-orange-400" />
+            <span className="font-mono font-medium">{copy.floatingCpu}</span>
+          </div>
+
+          {/* Floating Acrylic engine chip — bottom right */}
+          <div className="acrylic-panel absolute -bottom-4 right-4 z-20 hidden items-center gap-2 rounded-xl px-3.5 py-2 text-xs shadow-xl sm:flex">
+            <ShieldCheck className="h-4 w-4 text-sky-400" />
+            <span className="font-mono font-medium">{copy.floatingEngine}</span>
+          </div>
+
+          {/* Windows 11 Fluent Window */}
+          <div className="acrylic-panel overflow-hidden rounded-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-black/20 px-4 py-2.5">
+              <div className="flex items-center gap-2">
+                <img src="/logo.png" alt="" className="h-4 w-4 rounded object-contain" />
+                <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                  MyDevice {release.version} — System Overview
+                </span>
+              </div>
+              {/* Windows 11 style window controls */}
+              <div className="hidden items-center gap-3 text-[11px] text-[var(--text-muted)] sm:flex">
+                <span>—</span>
+                <span>□</span>
+                <span>×</span>
+              </div>
+            </div>
+
+            <div className="group relative p-2">
+              <img
+                src="/screenshots/dashboard.png"
+                alt="MyDevice Windows 11 System Overview"
+                onClick={() => setZoomed(true)}
+                className="w-full cursor-zoom-in rounded-xl border border-white/10 object-cover transition duration-300 group-hover:brightness-105"
+              />
+              <button
+                type="button"
+                onClick={() => setZoomed(true)}
+                className="acrylic-panel absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] opacity-90 transition hover:opacity-100"
+              >
+                <Maximize2 className="h-3.5 w-3.5 text-orange-400" />
+                Zoom
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {zoomed && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomed(false)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => setZoomed(false)}
+              className="absolute top-5 right-5 rounded-lg bg-white/10 p-2.5 text-white hover:bg-white/20"
+              aria-label="Close zoom"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <img
+              src="/screenshots/dashboard.png"
+              alt="MyDevice Dashboard Zoom"
+              className="max-h-[90vh] max-w-[95vw] rounded-xl border border-white/15 shadow-2xl"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

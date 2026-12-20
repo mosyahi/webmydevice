@@ -1,36 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Segoe UI Variable Display", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root,
 [data-theme="dark"] {
-  --bg-primary: #040908;
-  --bg-secondary: #081210;
-  --bg-card: rgba(11, 22, 19, 0.74);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(16, 185, 129, 0.28);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --glass-bg: rgba(7, 15, 13, 0.74);
-  --grid-line: rgba(16, 185, 129, 0.045);
+  --bg-primary: #09090b;
+  --bg-elevated: #111114;
+  --acrylic-bar-bg: rgba(12, 12, 15, 0.72);
+  --acrylic-card-bg: rgba(24, 24, 29, 0.56);
+  --acrylic-card-hover: rgba(32, 32, 40, 0.68);
+  --acrylic-panel-bg: rgba(18, 18, 22, 0.64);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --inner-highlight: rgba(255, 255, 255, 0.16);
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent-copper: #f97316;
+  --accent-azure: #38bdf8;
+  --orb-opacity: 0.42;
 }
 
 [data-theme="light"] {
-  --bg-primary: #f4faf8;
-  --bg-secondary: #e8f4f0;
-  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-primary: #f6f6f3;
+  --bg-elevated: #ffffff;
+  --acrylic-bar-bg: rgba(246, 246, 243, 0.78);
+  --acrylic-card-bg: rgba(255, 255, 255, 0.68);
+  --acrylic-card-hover: rgba(255, 255, 255, 0.84);
+  --acrylic-panel-bg: rgba(255, 255, 255, 0.74);
   --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(16, 185, 129, 0.3);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --inner-highlight: rgba(255, 255, 255, 0.92);
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --grid-line: rgba(15, 23, 42, 0.04);
+  --text-secondary: #334155;
+  --text-muted: #52525b;
+  --accent-copper: #ea580c;
+  --accent-azure: #0284c7;
+  --orb-opacity: 0.55;
 }
 
 html {
@@ -55,23 +65,83 @@ body {
   font-family: var(--font-mono);
 }
 
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* Windows 11 Fluent Acrylic — -webkit- BEFORE standard so LightningCSS preserves BOTH */
+.acrylic-bar {
+  background: var(--acrylic-bar-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.acrylic-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%), var(--acrylic-card-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
   border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    0 12px 32px -12px rgba(0, 0, 0, 0.35);
 }
 
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
+.acrylic-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%), var(--acrylic-panel-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    0 20px 50px -16px rgba(0, 0, 0, 0.48);
+}
+
+/* Hide scrollbars cleanly for horizontal pill scrollers on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes orbFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, 28px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -24px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-a {
+  animation: orbFloatA 18s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbFloatB 22s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.55);
 }
