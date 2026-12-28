@@ -144,7 +144,7 @@ export const MYDEVICE_COPY = {
       ],
       tableHeaders: [
         "Kriteria Teknis",
-        "MyDevice v3.2.0",
+        "MyDevice v3.3.2",
         "Cleaner Komersial",
         "Utilitas Electron",
       ],
@@ -344,7 +344,7 @@ export const MYDEVICE_COPY = {
       ],
       tableHeaders: [
         "Technical Criteria",
-        "MyDevice v3.2.0",
+        "MyDevice v3.3.2",
         "Commercial Cleaners",
         "Electron Utilities",
       ],
