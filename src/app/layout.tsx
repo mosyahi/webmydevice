@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { MyDeviceProvider } from "@/components/MyDeviceProvider";
 import { fetchGitHubReleaseInfo } from "@/lib/github";
+import { MYDEVICE_COPY } from "@/lib/i18n";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -172,40 +173,14 @@ export default async function RootLayout({
       },
       {
         "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Is MyDevice really free with zero ads?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes — 100% free under the MIT Open Source license. No ads, no Pro subscriptions, and zero external telemetry.",
-            },
+        mainEntity: MYDEVICE_COPY.id.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
           },
-          {
-            "@type": "Question",
-            name: "Why might Windows SmartScreen appear on install?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Because MyDevice is an independent open-source project without a paid commercial code-signing certificate. You can audit the full source and CI builds at github.com/mosyahi/mydevice.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What are the minimum requirements?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Windows 10 (1809+) or Windows 11 64-bit (x64) with WebView2 Runtime (pre-installed on Windows 11 and most Windows 10 systems).",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Is the cleaner safe for my personal files?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. It strictly targets aged temporary folders (>24h) and rebuildable developer caches with clear previews before deleting anything.",
-            },
-          },
-        ],
+        })),
       },
     ],
   };

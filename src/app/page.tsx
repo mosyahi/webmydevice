@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroDownload } from "@/components/HeroDownload";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { FeaturesBento } from "@/components/FeaturesBento";
+import { ReleaseStatsSection } from "@/components/ReleaseStatsSection";
 import { BenchmarkSection } from "@/components/BenchmarkSection";
 import { FaqSection, SiteFooter } from "@/components/FaqAndFooter";
 
@@ -19,6 +20,7 @@ export default function MyDeviceLandingPage() {
         <HeroDownload />
         <ScreenshotGallery />
         <FeaturesBento />
+        <ReleaseStatsSection />
         <BenchmarkSection />
         <FaqSection />
       </main>
