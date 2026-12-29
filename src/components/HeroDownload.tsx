@@ -18,200 +18,211 @@ import { ImageLightbox } from "./ImageLightbox";
 export function HeroDownload() {
   const { lang, release } = useMyDevice();
   const copy = MYDEVICE_COPY[lang].hero;
+  const ticker = MYDEVICE_COPY[lang].ticker;
   const [zoomed, setZoomed] = useState(false);
 
   const starsValue = release.loadingStats
     ? copy.githubStats.loading
     : release.stars !== null
-      ? release.stars.toLocaleString()
+      ? release.stars.toLocaleString("en-US")
       : "—";
 
   const downloadsValue = release.loadingStats
     ? copy.githubStats.loading
     : release.totalDownloads !== null
-      ? release.totalDownloads.toLocaleString()
+      ? release.totalDownloads.toLocaleString("en-US")
       : "—";
 
   return (
-    <section id="top" className="relative z-10 py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left Column: Editorial Split Copy */}
-        <div className="lg:col-span-6">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="acrylic-card inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
-          >
-            <Terminal className="h-3.5 w-3.5 text-orange-400" />
-            <span>{copy.badge}</span>
-          </motion.div>
+    <>
+      <section id="top" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Playful Saweria Headline & Live Stats */}
+          <div className="lg:col-span-6">
+            <div className="neo-sticker inline-flex items-center gap-2 rounded-full bg-[#82e4d8] px-3.5 py-1.5 font-mono text-xs font-extrabold text-[#18181b]">
+              <Terminal aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{copy.badge}</span>
+            </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl"
-          >
-            {copy.titleLine1}{" "}
-            <span className="block bg-gradient-to-r from-orange-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
-              {copy.titleAccent}
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:text-lg"
-          >
-            {copy.subtitle}
-          </motion.p>
-
-          {/* Primary Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-          >
-            <a
-              href={release.downloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:-translate-y-0.5 hover:shadow-orange-500/40"
-            >
-              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              <span>
-                {copy.ctaDownload} {release.version}
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+              {copy.titleLine1}{" "}
+              <span className="neo-sticker mt-2 inline-block -rotate-1 rounded-xl bg-[#faae2b] px-3 py-1 text-[#18181b]">
+                {copy.titleAccent}
               </span>
-              <span className="rounded-md bg-black/20 px-2 py-0.5 font-mono text-[11px]">
-                {release.sizeLabel}
-              </span>
-            </a>
+            </h1>
 
-            <a
-              href="https://github.com/mosyahi/mydevice"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="acrylic-card inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-sky-400/50"
-            >
-              <Github className="h-4 w-4" />
-              {copy.ctaGithub}
-            </a>
-          </motion.div>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base lg:text-lg">
+              {copy.subtitle}
+            </p>
 
-          <p className="mt-3.5 font-mono text-[11px] text-[var(--text-muted)]">{copy.ctaNote}</p>
-
-          {/* Sleek Live GitHub & Trust Stats Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.32 }}
-            className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
-          >
-            <a
-              href="https://github.com/mosyahi/mydevice"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="acrylic-card rounded-xl p-3.5 transition hover:border-amber-400/45"
-            >
-              <div className="flex items-center gap-1.5 font-display text-xl font-bold text-amber-400">
-                <Star className="h-4 w-4 fill-amber-400" />
-                <span>{starsValue}</span>
-              </div>
-              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
-                {copy.githubStats.starsLabel}
-              </div>
-            </a>
-
-            <a
-              href={release.releasePageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="acrylic-card rounded-xl p-3.5 transition hover:border-sky-400/45"
-            >
-              <div className="flex items-center gap-1.5 font-display text-xl font-bold text-sky-400">
-                <Download className="h-4 w-4" />
-                <span>{downloadsValue}</span>
-              </div>
-              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
-                {copy.githubStats.downloadsLabel}
-              </div>
-            </a>
-
-            <div className="acrylic-card rounded-xl p-3.5">
-              <div className="font-display text-xl font-bold text-[var(--text-primary)]">MIT</div>
-              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
-                {copy.githubStats.licenseLabel}
-              </div>
-            </div>
-
-            <div className="acrylic-card rounded-xl p-3.5">
-              <div className="font-display text-xl font-bold text-orange-400">0%</div>
-              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
-                {copy.githubStats.telemetryLabel}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Right Column: Layered Windows 11 Acrylic Window Frame */}
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.2 }}
-          className="relative lg:col-span-6"
-        >
-          {/* Floating Acrylic telemetry chip — top left */}
-          <div className="acrylic-panel absolute -top-4 left-4 z-20 hidden items-center gap-2 rounded-xl px-3.5 py-2 text-xs shadow-xl sm:flex">
-            <Cpu className="h-4 w-4 text-orange-400" />
-            <span className="font-mono font-medium">{copy.floatingCpu}</span>
-          </div>
-
-          {/* Floating Acrylic engine chip — bottom right */}
-          <div className="acrylic-panel absolute -bottom-4 right-4 z-20 hidden items-center gap-2 rounded-xl px-3.5 py-2 text-xs shadow-xl sm:flex">
-            <ShieldCheck className="h-4 w-4 text-sky-400" />
-            <span className="font-mono font-medium">{copy.floatingEngine}</span>
-          </div>
-
-          {/* Windows 11 Fluent Window */}
-          <div className="acrylic-panel overflow-hidden rounded-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-tint)] px-4 py-2.5">
-              <div className="flex items-center gap-2">
-                <img src="/logo.png" alt="" className="h-4 w-4 rounded object-contain" />
-                <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                  MyDevice {release.version} — System Overview
-                </span>
-              </div>
-              {/* Windows 11 style window controls */}
-              <div className="hidden items-center gap-3 text-[11px] text-[var(--text-muted)] sm:flex">
-                <span>—</span>
-                <span>□</span>
-                <span>×</span>
-              </div>
-            </div>
-
-            <div className="group relative p-2">
-              <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white">
-                <img
-                  src="/screenshots/dashboard.png"
-                  alt="MyDevice Windows 11 System Overview"
-                  onClick={() => setZoomed(true)}
-                  className="w-full scale-[1.015] cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.022]"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={() => setZoomed(true)}
-                className="acrylic-panel absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] opacity-90 transition hover:opacity-100"
+            {/* Primary Actions */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={release.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#faae2b] px-5 py-3.5 text-sm font-extrabold text-[#18181b]"
               >
-                <Maximize2 className="h-3.5 w-3.5 text-orange-500" />
-                Zoom
-              </button>
+                <Download aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                <span>
+                  {copy.ctaDownload} {release.version}
+                </span>
+                <span className="rounded-md border-2 border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#18181b]">
+                  {release.sizeLabel}
+                </span>
+              </a>
+
+              <a
+                href="https://github.com/mosyahi/mydevice"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-btn-surface inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold"
+              >
+                <Github aria-hidden="true" className="h-4 w-4" />
+                {copy.ctaGithub}
+              </a>
+            </div>
+
+            <p className="mt-3.5 font-mono text-[11px] font-bold text-[var(--muted)]">
+              {copy.ctaNote}
+            </p>
+
+            {/* 4 Tilted-Hover Saweria Stat Stickers */}
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <motion.a
+                whileHover={{ rotate: -1.5, scale: 1.03 }}
+                href="https://github.com/mosyahi/mydevice"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-sticker rounded-xl bg-[#fef08a] p-3 text-[#18181b]"
+              >
+                <div className="flex items-center gap-1 font-display text-xl font-black leading-none">
+                  <Star aria-hidden="true" className="h-4 w-4 fill-[#18181b]" />
+                  <span>{starsValue}</span>
+                </div>
+                <div className="mt-1.5 font-mono text-[10px] font-bold opacity-85">
+                  {copy.githubStats.starsLabel}
+                </div>
+              </motion.a>
+
+              <motion.a
+                whileHover={{ rotate: 1.5, scale: 1.03 }}
+                href={release.releasePageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-sticker rounded-xl bg-[#a5f3fc] p-3 text-[#18181b]"
+              >
+                <div className="flex items-center gap-1 font-display text-xl font-black leading-none">
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  <span>{downloadsValue}</span>
+                </div>
+                <div className="mt-1.5 font-mono text-[10px] font-bold opacity-85">
+                  {copy.githubStats.downloadsLabel}
+                </div>
+              </motion.a>
+
+              <motion.div
+                whileHover={{ rotate: -1.5, scale: 1.03 }}
+                className="neo-sticker rounded-xl bg-[#bbf7d0] p-3 text-[#18181b]"
+              >
+                <div className="font-display text-xl font-black leading-none">MIT</div>
+                <div className="mt-1.5 font-mono text-[10px] font-bold opacity-85">
+                  {copy.githubStats.licenseLabel}
+                </div>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ rotate: 1.5, scale: 1.03 }}
+                className="neo-sticker rounded-xl bg-[#fed7aa] p-3 text-[#18181b]"
+              >
+                <div className="font-display text-xl font-black leading-none">0%</div>
+                <div className="mt-1.5 font-mono text-[10px] font-bold opacity-85">
+                  {copy.githubStats.telemetryLabel}
+                </div>
+              </motion.div>
             </div>
           </div>
-        </motion.div>
+
+          {/* Right Column: Neo-Brutalist Framed Windows 11 Window */}
+          <div className="relative lg:col-span-6">
+            {/* Floating Sticker Chip — top left */}
+            <div className="neo-sticker absolute -top-4 left-3 z-20 hidden items-center gap-2 rounded-xl bg-[#bbf7d0] px-3 py-1.5 text-xs font-extrabold text-[#18181b] sm:flex">
+              <Cpu aria-hidden="true" className="h-4 w-4" />
+              <span className="font-mono">{copy.floatingCpu}</span>
+            </div>
+
+            {/* Floating Sticker Chip — bottom right */}
+            <div className="neo-sticker absolute -bottom-4 right-3 z-20 hidden items-center gap-2 rounded-xl bg-[#ddd6fe] px-3 py-1.5 text-xs font-extrabold text-[#18181b] sm:flex">
+              <ShieldCheck aria-hidden="true" className="h-4 w-4" />
+              <span className="font-mono">{copy.floatingEngine}</span>
+            </div>
+
+            {/* Framed Windows 11 Screenshot Card */}
+            <div className="neo-card-lg rounded-2xl">
+              <div className="flex items-center justify-between rounded-t-[14px] border-b-2 border-[#18181b] bg-[#fff4d6] px-4 py-2.5 text-[#18181b]">
+                <div className="flex items-center gap-2">
+                  <img
+                    src="/logo.png"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 rounded object-contain"
+                  />
+                  <span className="font-mono text-[11px] font-extrabold">
+                    MyDevice {release.version} — System Overview
+                  </span>
+                </div>
+                <div aria-hidden="true" className="hidden items-center gap-2.5 font-mono text-xs font-black sm:flex">
+                  <span>—</span>
+                  <span>□</span>
+                  <span>×</span>
+                </div>
+              </div>
+
+              <div className="relative rounded-b-[14px] bg-[var(--bg-subtle)] p-2.5">
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  aria-label="Zoom MyDevice Dashboard"
+                  className="relative z-10 block w-full rounded-xl border-2 border-[#18181b] bg-white"
+                >
+                  <img
+                    src="/screenshots/dashboard.png"
+                    alt="MyDevice Windows 11 System Overview"
+                    width={1919}
+                    height={1079}
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="block h-auto w-full cursor-zoom-in rounded-[10px]"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  className="neo-btn absolute right-5 bottom-5 z-20 inline-flex items-center gap-1.5 rounded-lg bg-[#faae2b] px-3 py-1.5 font-mono text-[11px] font-extrabold text-[#18181b]"
+                >
+                  <Maximize2 aria-hidden="true" className="h-3.5 w-3.5" />
+                  Zoom
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Playful Saweria Neo-Brutalist Moving Ticker */}
+      <div
+        aria-hidden="true"
+        className="overflow-hidden border-y-2 border-[#18181b] bg-[#faae2b] py-2.5 text-[#18181b]"
+      >
+        <div className="flex w-max animate-neo-ticker items-center gap-8 font-mono text-xs font-extrabold uppercase tracking-wide">
+          {[...ticker, ...ticker].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="flex items-center gap-3 whitespace-nowrap">
+              <span className="h-2 w-2 rounded-full bg-[#18181b]" />
+              {item}
+            </span>
+          ))}
+        </div>
       </div>
 
       <ImageLightbox
@@ -220,6 +231,6 @@ export function HeroDownload() {
         alt="MyDevice Dashboard Zoom"
         onClose={() => setZoomed(false)}
       />
-    </section>
+    </>
   );
 }

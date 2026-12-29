@@ -9,10 +9,10 @@ export interface ReleaseInfo {
 }
 
 export const FALLBACK_RELEASE: ReleaseInfo = {
-  version: "v3.3.2",
+  version: "v3.4.0",
   downloadUrl: "https://github.com/mosyahi/mydevice/releases/latest",
   releasePageUrl: "https://github.com/mosyahi/mydevice/releases",
-  sizeLabel: "~4.13 MB",
+  sizeLabel: "~4.2 MB",
   stars: 94,
   totalDownloads: 2099,
   loadingStats: false,
@@ -66,7 +66,10 @@ export async function fetchGitHubReleaseInfo(): Promise<ReleaseInfo> {
         0
       );
 
-      const latest = releasesData[0];
+      const latest =
+        releasesData.find(
+          (r: { draft?: boolean; prerelease?: boolean }) => !r.draft && !r.prerelease
+        ) ?? releasesData[0];
       if (latest?.tag_name) version = latest.tag_name;
       if (latest?.html_url) releasePageUrl = latest.html_url;
 

@@ -1,72 +1,70 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), "Segoe UI Variable Display", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root,
-[data-theme="dark"] {
-  --bg-primary: #09090b;
-  --bg-elevated: #111114;
-  --acrylic-bar-bg: rgba(12, 12, 15, 0.72);
-  --acrylic-card-bg: rgba(24, 24, 29, 0.56);
-  --acrylic-card-hover: rgba(32, 32, 40, 0.68);
-  --acrylic-panel-bg: rgba(18, 18, 22, 0.64);
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --inner-highlight: rgba(255, 255, 255, 0.16);
-  --text-primary: #fafafa;
-  --text-secondary: #d4d4d8;
-  --text-muted: #a1a1aa;
-  --accent-copper: #f97316;
-  --accent-azure: #38bdf8;
-  --surface-tint: rgba(0, 0, 0, 0.25);
-  --pill-bg: rgba(255, 255, 255, 0.05);
-  --track-bg: rgba(255, 255, 255, 0.1);
-  --highlight-text: #fdba74;
-  --highlight-cell-bg: rgba(249, 115, 22, 0.08);
-  --highlight-head-bg: rgba(249, 115, 22, 0.14);
-  --orb-opacity: 0.42;
+[data-theme="light"] {
+  --bg-page: #fdfaf4;
+  --bg-band: #fff4d6;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5f0e6;
+  --ink: #18181b;
+  --muted: #52525b;
+  --border-color: #18181b;
+  --shadow-color: #18181b;
+  --dot-color: rgba(24, 24, 27, 0.11);
+  --yellow: #faae2b;
+  --mint: #82e4d8;
+  --sky: #bae6fd;
+  --lavender: #ddd6fe;
+  --peach: #fed7aa;
+  --rose: #fecdd3;
+  --lime: #bbf7d0;
+  --table-best-head: #faae2b;
+  --table-best-cell: #fff7dc;
+  --table-best-ink: #18181b;
 }
 
-[data-theme="light"] {
-  --bg-primary: #f6f6f3;
-  --bg-elevated: #f1f0ec;
-  --acrylic-bar-bg: rgba(246, 246, 243, 0.82);
-  --acrylic-card-bg: rgba(255, 255, 255, 0.72);
-  --acrylic-card-hover: rgba(255, 255, 255, 0.88);
-  --acrylic-panel-bg: rgba(255, 255, 255, 0.8);
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --inner-highlight: rgba(255, 255, 255, 0.96);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #52525b;
-  --accent-copper: #ea580c;
-  --accent-azure: #0284c7;
-  --surface-tint: rgba(15, 23, 42, 0.045);
-  --pill-bg: rgba(15, 23, 42, 0.05);
-  --track-bg: rgba(15, 23, 42, 0.1);
-  --highlight-text: #c2410c;
-  --highlight-cell-bg: rgba(234, 88, 12, 0.07);
-  --highlight-head-bg: rgba(234, 88, 12, 0.14);
-  --orb-opacity: 0.55;
+[data-theme="dark"] {
+  --bg-page: #16151c;
+  --bg-band: #1e1c16;
+  --bg-card: #21202a;
+  --bg-subtle: #2a2836;
+  --ink: #faf7f0;
+  --muted: #c2bfb8;
+  --border-color: #f5efe4;
+  --shadow-color: #faae2b;
+  --dot-color: rgba(250, 174, 43, 0.14);
+  --yellow: #faae2b;
+  --mint: #82e4d8;
+  --sky: #bae6fd;
+  --lavender: #ddd6fe;
+  --peach: #fed7aa;
+  --rose: #fecdd3;
+  --lime: #bbf7d0;
+  --table-best-head: #faae2b;
+  --table-best-cell: #2b2718;
+  --table-best-ink: #fef08a;
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--ink);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--ink);
   font-family: var(--font-sans);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-display {
@@ -77,33 +75,123 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Windows 11 Fluent Acrylic — -webkit- BEFORE standard so LightningCSS preserves BOTH */
-.acrylic-bar {
-  background: var(--acrylic-bar-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  backdrop-filter: blur(28px) saturate(160%);
-  border-color: var(--border-subtle);
-  box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+/* Signature Saweria.co Neo-Brutalist Surfaces */
+.neo-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: 4px 4px 0 var(--shadow-color);
 }
 
-.acrylic-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%), var(--acrylic-card-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
-  border: 1px solid var(--border-subtle);
-  box-shadow:
-    inset 0 1px 0 0 var(--inner-highlight),
-    0 12px 32px -12px rgba(0, 0, 0, 0.35);
+.neo-card-lg {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: 6px 6px 0 var(--shadow-color);
 }
 
-.acrylic-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%), var(--acrylic-panel-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 0 var(--inner-highlight),
-    0 20px 50px -16px rgba(0, 0, 0, 0.48);
+.neo-interactive {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-color);
+}
+
+.neo-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+.neo-btn {
+  border: 2px solid #18181b;
+  box-shadow: 3px 3px 0 #18181b;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #18181b;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-btn {
+  border-color: #f5efe4;
+  box-shadow: 3px 3px 0 #f5efe4;
+}
+
+[data-theme="dark"] .neo-btn:hover {
+  box-shadow: 5px 5px 0 #f5efe4;
+}
+
+[data-theme="dark"] .neo-btn:active {
+  box-shadow: 1px 1px 0 #f5efe4;
+}
+
+/* Theme-aware hard shadow helpers for stickers & callout banners */
+.neo-sticker {
+  border: 2px solid #18181b;
+  box-shadow: 3px 3px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-sticker {
+  border-color: #f5efe4;
+  box-shadow: 3px 3px 0 #f5efe4;
+}
+
+.neo-sticker-sm {
+  border: 2px solid #18181b;
+  box-shadow: 2px 2px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-sticker-sm {
+  border-color: #f5efe4;
+  box-shadow: 2px 2px 0 #f5efe4;
+}
+
+.neo-banner {
+  border: 2px solid #18181b;
+  box-shadow: 6px 6px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-banner {
+  border-color: #f5efe4;
+  box-shadow: 6px 6px 0 #f5efe4;
+}
+
+.neo-btn-surface {
+  background-color: var(--bg-card);
+  color: var(--ink);
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-btn-surface:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+.neo-btn-surface:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+/* Marquee ticker for Saweria energy */
+@keyframes neoTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-neo-ticker {
+  animation: neoTicker 24s linear infinite;
+}
+
+.animate-neo-ticker:hover {
+  animation-play-state: paused;
 }
 
 /* Hide scrollbars cleanly for horizontal pill scrollers on mobile */
@@ -115,45 +203,44 @@ body {
   scrollbar-width: none;
 }
 
-@keyframes orbFloatA {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(36px, 28px, 0) scale(1.08);
-  }
-}
-
-@keyframes orbFloatB {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-32px, -24px, 0) scale(1.06);
-  }
-}
-
-.animate-orb-a {
-  animation: orbFloatA 18s ease-in-out infinite;
-}
-
-.animate-orb-b {
-  animation: orbFloatB 22s ease-in-out infinite;
-}
-
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.32);
+  background: #faae2b;
+  border: 2px solid var(--border-color);
   border-radius: 999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.55);
+/* Global keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--border-color);
+  outline-offset: 2px;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-neo-ticker {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

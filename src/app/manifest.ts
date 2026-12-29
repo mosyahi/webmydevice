@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Lightweight, open-source Windows system monitor, safe cleaner, and local security center powered by Rust & Tauri v2.",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#09090b",
+    background_color: "#fdfaf4",
+    theme_color: "#faae2b",
     icons: [
       {
         src: "/logo.png",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { type Lang } from "@/lib/i18n";
 import { FALLBACK_RELEASE, type ReleaseInfo } from "@/lib/github";
@@ -15,6 +15,7 @@ interface MyDeviceContextValue {
   theme: Theme;
   toggleTheme: () => void;
   release: ReleaseInfo;
+  setScrollLocked: (locked: boolean) => void;
 }
 
 const MyDeviceContext = createContext<MyDeviceContextValue | null>(null);
@@ -27,62 +28,55 @@ export function MyDeviceProvider({
   initialRelease?: ReleaseInfo;
 }) {
   const [lang, setLangState] = useState<Lang>("id");
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [release, setRelease] = useState<ReleaseInfo>(initialRelease);
+  const [theme, setTheme] = useState<Theme>("light");
+  const [release] = useState<ReleaseInfo>(initialRelease);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("mydevice_web_lang") as Lang | null;
-    if (savedLang === "id" || savedLang === "en") setLangState(savedLang);
-    const savedTheme = localStorage.getItem("mydevice_web_theme") as Theme | null;
+    if (savedLang === "id" || savedLang === "en") {
+      setLangState(savedLang);
+      document.documentElement.lang = savedLang;
+    }
+    const savedTheme = localStorage.getItem("mydevice_saweria_theme") as Theme | null;
     if (savedTheme === "dark" || savedTheme === "light") {
       setTheme(savedTheme);
       document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
     }
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    // Refresh via same-origin cached API route (avoids mobile CGNAT GitHub rate limits)
-    fetch("/api/github-stats")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: ReleaseInfo | null) => {
-        if (cancelled || !data) return;
-        setRelease({
-          ...data,
-          stars: typeof data.stars === "number" ? data.stars : FALLBACK_RELEASE.stars,
-          totalDownloads:
-            typeof data.totalDownloads === "number"
-              ? data.totalDownloads
-              : FALLBACK_RELEASE.totalDownloads,
-          loadingStats: false,
-        });
-      })
-      .catch(() => {
-        // Keep initial SSR / verified fallback silently
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
+
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     };
     rafId = requestAnimationFrame(raf);
+
     return () => {
       cancelAnimationFrame(rafId);
+      lenisRef.current = null;
       lenis.destroy();
     };
+  }, []);
+
+  const setScrollLocked = useCallback((locked: boolean) => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (locked) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
   }, []);
 
   const setLang = (next: Lang) => {
@@ -94,12 +88,14 @@ export function MyDeviceProvider({
   const toggleTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    localStorage.setItem("mydevice_web_theme", next);
+    localStorage.setItem("mydevice_saweria_theme", next);
     document.documentElement.setAttribute("data-theme", next);
   };
 
   return (
-    <MyDeviceContext.Provider value={{ lang, setLang, theme, toggleTheme, release }}>
+    <MyDeviceContext.Provider
+      value={{ lang, setLang, theme, toggleTheme, release, setScrollLocked }}
+    >
       {children}
     </MyDeviceContext.Provider>
   );

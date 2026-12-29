@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Maximize2 } from "lucide-react";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
 import { ImageLightbox } from "./ImageLightbox";
+
+const ACTIVE_PASTELS = [
+  "#a5f3fc",
+  "#fed7aa",
+  "#bbf7d0",
+  "#fef08a",
+  "#fecdd3",
+  "#ddd6fe",
+  "#bae6fd",
+];
 
 export function ScreenshotGallery() {
   const { lang } = useMyDevice();
@@ -14,71 +23,92 @@ export function ScreenshotGallery() {
   const [zoomed, setZoomed] = useState(false);
 
   const current = copy.items[activeIdx];
+  const activePastel = ACTIVE_PASTELS[activeIdx % ACTIVE_PASTELS.length];
 
   return (
-    <section id="tour" className="relative z-10 scroll-mt-20 py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="tour"
+      className="scroll-mt-20 border-b-2 border-[var(--border-color)] bg-[var(--bg-band)] py-14 sm:py-20"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-orange-400">
+          <span className="neo-sticker-sm inline-block rounded-md bg-[#ddd6fe] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b]">
             {copy.eyebrow}
           </span>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-black leading-tight tracking-tight sm:text-4xl">
             {copy.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
             {copy.subtitle}
           </p>
         </div>
 
         {/* Mobile: Horizontal Scrollable Pills */}
-        <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+        <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-2 lg:hidden">
           {copy.items.map((item, idx) => {
             const active = idx === activeIdx;
+            const bg = ACTIVE_PASTELS[idx % ACTIVE_PASTELS.length];
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`shrink-0 rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
+                style={active ? { backgroundColor: bg } : undefined}
+                className={`shrink-0 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold whitespace-nowrap transition ${
                   active
-                    ? "border-orange-500 bg-orange-500 text-white"
-                    : "acrylic-card text-[var(--text-secondary)]"
+                    ? "neo-sticker text-[#18181b]"
+                    : "border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
-                {item.label}
+                0{idx + 1}. {item.label}
               </button>
             );
           })}
         </div>
 
         {/* Desktop: 12-Col Split App Tour */}
-        <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-12 lg:items-start">
-          {/* Left 5 cols: Clickable Module Rows */}
-          <div className="hidden space-y-2.5 lg:col-span-5 lg:block">
+        <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-9 lg:grid-cols-12 lg:items-start">
+          {/* Left 5 cols: Clickable Module Selector Cards */}
+          <div className="hidden space-y-2 lg:col-span-5 lg:block">
             {copy.items.map((item, idx) => {
               const active = idx === activeIdx;
+              const bg = ACTIVE_PASTELS[idx % ACTIVE_PASTELS.length];
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative w-full overflow-hidden rounded-xl p-4 text-left transition ${
+                  style={active ? { backgroundColor: bg } : undefined}
+                  className={`w-full rounded-2xl p-3 text-left transition ${
                     active
-                      ? "acrylic-panel border-orange-400/50"
-                      : "acrylic-card opacity-80 hover:opacity-100"
+                      ? "neo-sticker text-[#18181b]"
+                      : "neo-card neo-interactive"
                   }`}
                 >
-                  {active && (
-                    <span className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-orange-400 to-sky-400" />
-                  )}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-base font-bold">{item.label}</span>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="font-display text-base font-black">{item.label}</span>
+                    <span
+                      className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-extrabold ${
+                        active
+                          ? "border-[#18181b] bg-white text-[#18181b]"
+                          : "border-[var(--border-color)] bg-[var(--bg-subtle)] text-[var(--muted)]"
+                      }`}
+                    >
                       0{idx + 1}
                     </span>
                   </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-orange-400">{item.short}</div>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <div
+                    className={`mt-1 font-mono text-[11px] font-bold ${
+                      active ? "text-[#18181b]/80" : "text-[var(--muted)]"
+                    }`}
+                  >
+                    {item.short}
+                  </div>
+                  <p
+                    className={`mt-2 text-xs leading-relaxed ${
+                      active ? "text-[#18181b]/85" : "text-[var(--muted)]"
+                    }`}
+                  >
                     {item.desc}
                   </p>
                 </button>
@@ -86,45 +116,53 @@ export function ScreenshotGallery() {
             })}
           </div>
 
-          {/* Right 7 cols: Sticky Acrylic Screenshot Stage */}
+          {/* Right 7 cols: Sticky Neo-Brutalist Screenshot Frame (no transform/overflow clip to prevent GPU tile bleed) */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-                className="acrylic-panel overflow-hidden rounded-2xl p-2.5 sm:p-3.5"
+            <div className="neo-card-lg rounded-2xl">
+              <div
+                style={{ backgroundColor: activePastel }}
+                className="flex items-center justify-between gap-2 rounded-t-[14px] border-b-2 border-[#18181b] px-4 py-2.5 text-[#18181b]"
               >
-                <div className="group relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-md border border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-extrabold">
+                    0{activeIdx + 1}
+                  </span>
+                  <span className="font-display text-sm font-black">{current.label}</span>
+                </div>
+                <span className="font-mono text-[10px] font-bold opacity-85">{current.short}</span>
+              </div>
+
+              <div className="relative rounded-b-[14px] bg-[var(--bg-subtle)] p-2.5 sm:p-3.5 lg:rounded-b-[14px] max-lg:rounded-b-none">
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  aria-label={`${copy.zoomHint} ${current.label}`}
+                  className="relative z-10 block w-full rounded-xl border-2 border-[#18181b] bg-white"
+                >
                   <img
+                    key={current.id}
                     src={current.src}
                     alt={current.label}
-                    onClick={() => setZoomed(true)}
-                    className="w-full scale-[1.015] cursor-zoom-in object-cover transition duration-300 group-hover:scale-[1.022]"
+                    width={1919}
+                    height={1079}
+                    decoding="sync"
+                    className="block h-auto w-full cursor-zoom-in rounded-[10px]"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setZoomed(true)}
-                    className="acrylic-panel absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] text-[var(--text-primary)]"
-                  >
-                    <Maximize2 className="h-3.5 w-3.5 text-orange-500" />
-                    {copy.zoomHint}
-                  </button>
-                </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  className="neo-btn absolute right-5 bottom-5 z-20 inline-flex items-center gap-1.5 rounded-lg bg-[#faae2b] px-3 py-1.5 font-mono text-[11px] font-extrabold text-[#18181b]"
+                >
+                  <Maximize2 aria-hidden="true" className="h-3.5 w-3.5" />
+                  {copy.zoomHint}
+                </button>
+              </div>
 
-                <div className="mt-3.5 flex flex-col gap-1 px-1 pb-1 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h3 className="font-display text-base font-bold">{current.label}</h3>
-                    <span className="font-mono text-[11px] text-sky-400">{current.short}</span>
-                  </div>
-                  <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] lg:hidden">
-                    {current.desc}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              <div className="rounded-b-[14px] border-t-2 border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3 lg:hidden">
+                <p className="text-xs leading-relaxed text-[var(--muted)]">{current.desc}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
