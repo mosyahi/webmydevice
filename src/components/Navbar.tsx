@@ -7,14 +7,31 @@ import { MYDEVICE_COPY } from "@/lib/i18n";
 import { useMyDevice } from "./MyDeviceProvider";
 
 export function Navbar() {
-  const { lang, setLang, theme, toggleTheme, release } = useMyDevice();
+  const { lang, setLang, theme, toggleTheme, release, scrollToSection } = useMyDevice();
   const copy = MYDEVICE_COPY[lang].nav;
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false
+  ) => {
+    e.preventDefault();
+    if (closeMobile) {
+      setMenuOpen(false);
+      window.setTimeout(() => {
+        scrollToSection(href);
+      }, 220);
+      return;
+    }
+    scrollToSection(href);
+  };
 
   const links = [
     { href: "#tour", label: copy.tour },
     { href: "#architecture", label: copy.architecture },
     { href: "#compare", label: copy.compare },
+    { href: "#reviews", label: copy.reviews },
     { href: "#faq", label: copy.faq },
   ];
 
@@ -27,7 +44,11 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Left: Brand */}
         <div className="flex items-center gap-2.5">
-          <a href="#top" className="group flex items-center gap-2.5">
+          <a
+            href="#top"
+            onClick={(e) => handleNavClick(e, "#top", menuOpen)}
+            className="group flex items-center gap-2.5"
+          >
             <div className="neo-sticker-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white transition-transform group-hover:-translate-y-0.5">
               <img
                 src="/logo.png"
@@ -53,6 +74,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
               className="rounded-md px-2 py-1 transition hover:bg-[#faae2b] hover:text-[#18181b]"
             >
               {item.label}
@@ -160,7 +182,7 @@ export function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, item.href, true)}
                   className="block rounded-lg border-2 border-transparent px-3 py-2 text-sm font-bold hover:border-[#18181b] hover:bg-[#faae2b] hover:text-[#18181b]"
                 >
                   {item.label}

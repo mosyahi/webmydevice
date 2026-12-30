@@ -4,6 +4,8 @@ import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { FeaturesBento } from "@/components/FeaturesBento";
 import { ReleaseStatsSection } from "@/components/ReleaseStatsSection";
 import { BenchmarkSection } from "@/components/BenchmarkSection";
+import { ThreadsTestimonials } from "@/components/ThreadsTestimonials";
+import { SaweriaSupporters } from "@/components/SaweriaSupporters";
 import { FaqSection, SiteFooter } from "@/components/FaqAndFooter";
 
 export default function MyDeviceLandingPage() {
@@ -22,6 +24,8 @@ export default function MyDeviceLandingPage() {
         <FeaturesBento />
         <ReleaseStatsSection />
         <BenchmarkSection />
+        <ThreadsTestimonials />
+        <SaweriaSupporters />
         <FaqSection />
       </main>
       <SiteFooter />

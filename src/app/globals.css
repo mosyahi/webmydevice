@@ -194,6 +194,29 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes neoMarqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes neoMarqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-neo-marquee-right {
+  animation: neoMarqueeRight 64s linear infinite;
+}
+
+.animate-neo-marquee-left {
+  animation: neoMarqueeLeft 56s linear infinite;
+}
+
+.animate-neo-marquee-right:hover,
+.animate-neo-marquee-left:hover {
+  animation-play-state: paused;
+}
+
 /* Hide scrollbars cleanly for horizontal pill scrollers on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -232,7 +255,9 @@ input:focus-visible {
     scroll-behavior: auto;
   }
 
-  .animate-neo-ticker {
+  .animate-neo-ticker,
+  .animate-neo-marquee-right,
+  .animate-neo-marquee-left {
     animation: none;
   }
 

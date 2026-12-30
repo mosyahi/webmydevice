@@ -4,8 +4,9 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import Lenis from "lenis";
 import { type Lang } from "@/lib/i18n";
 import { FALLBACK_RELEASE, type ReleaseInfo } from "@/lib/github";
+import { FALLBACK_SAWERIA, type SaweriaSummary } from "@/lib/saweria";
 
-export type { ReleaseInfo };
+export type { ReleaseInfo, SaweriaSummary };
 
 type Theme = "dark" | "light";
 
@@ -15,7 +16,9 @@ interface MyDeviceContextValue {
   theme: Theme;
   toggleTheme: () => void;
   release: ReleaseInfo;
+  saweria: SaweriaSummary;
   setScrollLocked: (locked: boolean) => void;
+  scrollToSection: (href: string) => void;
 }
 
 const MyDeviceContext = createContext<MyDeviceContextValue | null>(null);
@@ -23,13 +26,16 @@ const MyDeviceContext = createContext<MyDeviceContextValue | null>(null);
 export function MyDeviceProvider({
   children,
   initialRelease = FALLBACK_RELEASE,
+  initialSaweria = FALLBACK_SAWERIA,
 }: {
   children: React.ReactNode;
   initialRelease?: ReleaseInfo;
+  initialSaweria?: SaweriaSummary;
 }) {
   const [lang, setLangState] = useState<Lang>("id");
   const [theme, setTheme] = useState<Theme>("light");
   const [release] = useState<ReleaseInfo>(initialRelease);
+  const [saweria] = useState<SaweriaSummary>(initialSaweria);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -79,6 +85,28 @@ export function MyDeviceProvider({
     }
   }, []);
 
+  const scrollToSection = useCallback((href: string) => {
+    if (href === "#top") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 0.85 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.history.replaceState(null, "", "#top");
+      return;
+    }
+
+    const target = document.querySelector(href);
+    if (!(target instanceof HTMLElement)) return;
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 0.85 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", href);
+  }, []);
+
   const setLang = (next: Lang) => {
     setLangState(next);
     localStorage.setItem("mydevice_web_lang", next);
@@ -94,7 +122,16 @@ export function MyDeviceProvider({
 
   return (
     <MyDeviceContext.Provider
-      value={{ lang, setLang, theme, toggleTheme, release, setScrollLocked }}
+      value={{
+        lang,
+        setLang,
+        theme,
+        toggleTheme,
+        release,
+        saweria,
+        setScrollLocked,
+        scrollToSection,
+      }}
     >
       {children}
     </MyDeviceContext.Provider>

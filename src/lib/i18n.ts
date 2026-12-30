@@ -1,11 +1,243 @@
 export type Lang = "id" | "en";
 
+export interface ThreadsComment {
+  id: string;
+  handle: string;
+  tier: 1 | 2;
+  featured?: boolean;
+  highlightMetric?: { id: string; en: string };
+  tag?: { id: string; en: string };
+  quote: string;
+  avatarBg: string;
+}
+
+export const THREADS_TESTIMONIALS: ThreadsComment[] = [
+  // Tier 1 — Featured Spotlights (2)
+  {
+    id: "t1-1",
+    handle: "@thatsana****",
+    tier: 1,
+    featured: true,
+    highlightMetric: {
+      id: "Free 25 GB → 50 GB",
+      en: "Free 25 GB → 50 GB",
+    },
+    tag: { id: "Storage, RAM & Gaming", en: "Storage, RAM & Gaming" },
+    quote:
+      "Gokill bang, storage gua dari sisa 25 GB, sekarang free 50 GB, kangen bgt sama warna biru entuh di C: 😭👍 Ram juga langsung lega, main Sims jadi agak cepet loading screennya 😭...",
+    avatarBg: "#bbf7d0",
+  },
+  {
+    id: "t1-2",
+    handle: "@hushpar****",
+    tier: 1,
+    featured: true,
+    highlightMetric: {
+      id: "CPU 90°C → 70°C Stabil",
+      en: "CPU 90°C → 70°C Stable",
+    },
+    tag: { id: "Benchmark & Termal", en: "Benchmark & Thermals" },
+    quote:
+      "gila sih ini, abis test benchmark abis cleaning everything needed pake apps ini, suhu gue main game yg sebelumnya the witcher III remastered CPU kena di 90° terus, ini cuma 70° jir stabil. gila sih ngaruh ampe kesitu...",
+    avatarBg: "#fed7aa",
+  },
+  // Tier 1 — Main Cards (8)
+  {
+    id: "t1-3",
+    handle: "@dhanny.m****",
+    tier: 1,
+    tag: { id: "Dashboard & Ringan", en: "Dashboard & Lightweight" },
+    quote:
+      "wah beneran enteng, keren juga dashboardnya. makasih gan.. recomended 👍👍",
+    avatarBg: "#a5f3fc",
+  },
+  {
+    id: "t1-4",
+    handle: "@mjulianto****",
+    tier: 1,
+    tag: { id: "Pujian", en: "Praise" },
+    quote:
+      "luar biasa, very powerfull, thanks atas karyanya, semoga sehat dan semoga selalu sukses",
+    avatarBg: "#fef08a",
+  },
+  {
+    id: "t1-5",
+    handle: "@randy****",
+    tier: 1,
+    tag: { id: "Worth It", en: "Worth It" },
+    quote:
+      "Wah klo mslah driver nah dah beda cerita wkwkwk, tp ni bner² worth sh bang. Big thanks 👏🏻",
+    avatarBg: "#ddd6fe",
+  },
+  {
+    id: "t1-6",
+    handle: "@boundlev****",
+    tier: 1,
+    tag: { id: "Terbantu", en: "Helpful" },
+    quote: "terimakasih banget bang sudah sangat membantu",
+    avatarBg: "#fecdd3",
+  },
+  {
+    id: "t1-7",
+    handle: "@fizz****",
+    tier: 1,
+    tag: { id: "Donasi", en: "Supporter" },
+    quote: "bangg aku dah donett, makasi banyakkk",
+    avatarBg: "#faae2b",
+  },
+  {
+    id: "t1-8",
+    handle: "@lapoyotakp****",
+    tier: 1,
+    tag: { id: "Fitur Favorit", en: "Favorite Feature" },
+    quote: "ini dia fitur paling dahsyat 😂",
+    avatarBg: "#bae6fd",
+  },
+  {
+    id: "t1-9",
+    handle: "@ekoic****",
+    tier: 1,
+    tag: { id: "Apresiasi", en: "Appreciation" },
+    quote: "Mantapp mas, makasih yaa... Sukses selalu 🙏",
+    avatarBg: "#bbf7d0",
+  },
+  {
+    id: "t1-10",
+    handle: "@this_****",
+    tier: 1,
+    tag: { id: "Rust Ringan", en: "Lightweight Rust" },
+    quote: "aku suka app based rust yang super ringan 🤩",
+    avatarBg: "#fed7aa",
+  },
+  // Tier 2 — Community Support & Enthusiasm (16)
+  {
+    id: "t2-1",
+    handle: "@ulw****",
+    tier: 2,
+    tag: { id: "Dukungan", en: "Support" },
+    quote:
+      "Semangat bang..semoga terus berkembang. Maaf blm bisa instal dan kasih feedback",
+    avatarBg: "#ddd6fe",
+  },
+  {
+    id: "t2-2",
+    handle: "@andyvand****",
+    tier: 2,
+    tag: { id: "Sesama Dev", en: "Fellow Dev" },
+    quote:
+      "Aku lagi garap ginian juga tak integrasikan di muse. Kok tiba-tiba aja nemu post ini, bisa jadi inspirasi nih. Tp stack ku di GO. Makasi bang...",
+    avatarBg: "#bae6fd",
+  },
+  {
+    id: "t2-3",
+    handle: "@aburizalf****",
+    tier: 2,
+    tag: { id: "Rust Ecosystem", en: "Rust Ecosystem" },
+    quote:
+      "Rust yang gue pake di pc sekarang Maddify,Arkane,RustyRar k task manager enteng bener",
+    avatarBg: "#fed7aa",
+  },
+  {
+    id: "t2-4",
+    handle: "@rudys****",
+    tier: 2,
+    quote: "Wajib dicoba nih 🤩",
+    avatarBg: "#fef08a",
+  },
+  {
+    id: "t2-5",
+    handle: "@fajar.fam****",
+    tier: 2,
+    quote: "Sepertinya wajib coba nih",
+    avatarBg: "#bbf7d0",
+  },
+  {
+    id: "t2-6",
+    handle: "@adityafak****",
+    tier: 2,
+    quote: "bagus nih, nitip jejak, thanks bang",
+    avatarBg: "#a5f3fc",
+  },
+  {
+    id: "t2-7",
+    handle: "@akb****",
+    tier: 2,
+    quote: "wah menarik bang, nanti saya coba. terimakasih bang",
+    avatarBg: "#fecdd3",
+  },
+  {
+    id: "t2-8",
+    handle: "@ngk.s****",
+    tier: 2,
+    quote: "Wah pulang kerja boleh nih dicoba",
+    avatarBg: "#ddd6fe",
+  },
+  {
+    id: "t2-9",
+    handle: "@likalikula****",
+    tier: 2,
+    quote: "Noted bang. Ijin download yaa",
+    avatarBg: "#fef08a",
+  },
+  {
+    id: "t2-10",
+    handle: "@lupaj****",
+    tier: 2,
+    quote: "Izin save dulu. Ntr dites pas buka laptop",
+    avatarBg: "#bae6fd",
+  },
+  {
+    id: "t2-11",
+    handle: "@arya****",
+    tier: 2,
+    quote: "Ty bg ijin coba 🙏",
+    avatarBg: "#bbf7d0",
+  },
+  {
+    id: "t2-12",
+    handle: "@sudutna****",
+    tier: 2,
+    quote: "menarik nih",
+    avatarBg: "#fed7aa",
+  },
+  {
+    id: "t2-13",
+    handle: "@halloabd****",
+    tier: 2,
+    quote: "Izin make bang",
+    avatarBg: "#a5f3fc",
+  },
+  {
+    id: "t2-14",
+    handle: "@joki_dead_rails_dan_blox_****",
+    tier: 2,
+    quote: "Jejak bang, terimakasih",
+    avatarBg: "#fecdd3",
+  },
+  {
+    id: "t2-15",
+    handle: "@naimmave****",
+    tier: 2,
+    tag: { id: "Tanya file hibernate", en: "Asked about hibernate file" },
+    quote: "Josjis",
+    avatarBg: "#fef08a",
+  },
+  {
+    id: "t2-16",
+    handle: "@egi_cahya****",
+    tier: 2,
+    quote: 'Aamiin mas. Siap" terima kasih ya mas.',
+    avatarBg: "#ddd6fe",
+  },
+];
+
 export const MYDEVICE_COPY = {
   id: {
     nav: {
       tour: "Tur Aplikasi",
       architecture: "Arsitektur",
       compare: "Komparasi",
+      reviews: "Ulasan",
       faq: "Bantuan",
       download: "Unduh",
       ecosystem: "mosyahi.my.id",
@@ -214,6 +446,35 @@ export const MYDEVICE_COPY = {
         ["Kode Sumber & Lisensi", "100% MIT Open Source (CI GitHub Actions Terbuka)", "Closed Source / Freemium", "Bervariasi"],
       ],
     },
+    reviews: {
+      eyebrow: "KOMENTAR THREADS",
+      title: "Kata pengguna nyata di Threads.",
+      subtitle:
+        "Kumpulan testimoni asli, hasil uji coba storage & suhu CPU, serta dukungan komunitas untuk MyDevice.",
+      privacyNote:
+        "Demi privasi, 4 karakter terakhir setiap username disensor (****).",
+      sourceBadge: "Threads",
+      countBadge: "26 Komentar",
+      pauseHint: "Arahkan kursor ke kartu untuk menjeda",
+    },
+    saweria: {
+      eyebrow: "DUKUNGAN SAWERIA",
+      liveBadge: "LIVE",
+      title: "Terima kasih para pendukung!",
+      subtitle:
+        "Setiap dukungan membantu biaya domain, fitur baru, dan menjaga aplikasi tetap gratis tanpa iklan. Donasi baru masuk otomatis via webhook resmi Saweria.",
+      privacyNote: "Nama donatur disensor sebagian demi privasi.",
+      totalLabel: "Total Dukungan",
+      countLabel: "Pendukung",
+      rankingTitle: "Papan Ranking",
+      rankingBadge: "TOP 5",
+      recentTitle: "Pesan Dukungan Terbaru",
+      swipeHint: "← Geser ke samping →",
+      timesUnit: "x sawer",
+      ctaBtn: "Traktir di Saweria",
+      showAll: "Lihat Semua Dukungan",
+      showLess: "Tampilkan Ringkas",
+    },
     faq: {
       eyebrow: "TRANSPARANSI & BANTUAN",
       title: "Pertanyaan yang sering diajukan.",
@@ -271,7 +532,7 @@ export const MYDEVICE_COPY = {
     },
     footer: {
       partOf: "Bagian dari ekosistem",
-      rights: "Dibangun oleh Mosyahi · Lisensi MIT.",
+      rights: "© 2026 Mosyahi · Lisensi MIT.",
     },
   },
   en: {
@@ -279,6 +540,7 @@ export const MYDEVICE_COPY = {
       tour: "App Tour",
       architecture: "Architecture",
       compare: "Compare",
+      reviews: "Reviews",
       faq: "FAQ",
       download: "Download",
       ecosystem: "mosyahi.my.id",
@@ -487,6 +749,35 @@ export const MYDEVICE_COPY = {
         ["Source Code & License", "100% MIT Open Source (Auditable GitHub CI)", "Closed Source / Freemium", "Mixed"],
       ],
     },
+    reviews: {
+      eyebrow: "THREADS REVIEWS",
+      title: "Real feedback from Threads users.",
+      subtitle:
+        "Authentic community comments, storage & CPU temperature results, and early supporter notes for MyDevice.",
+      privacyNote:
+        "For privacy, the last 4 characters of every username are masked (****).",
+      sourceBadge: "Threads",
+      countBadge: "26 Comments",
+      pauseHint: "Hover any card to pause",
+    },
+    saweria: {
+      eyebrow: "SAWERIA SUPPORTERS",
+      liveBadge: "LIVE",
+      title: "Huge thanks to our supporters!",
+      subtitle:
+        "Every tip helps cover domains, new features, and keeps every app free with zero ads. New donations appear automatically via Saweria's official webhook.",
+      privacyNote: "Supporter names are partially masked for privacy.",
+      totalLabel: "Total Support",
+      countLabel: "Supporters",
+      rankingTitle: "Top Supporters",
+      rankingBadge: "TOP 5",
+      recentTitle: "Latest Support Notes",
+      swipeHint: "← Swipe sideways →",
+      timesUnit: "tips",
+      ctaBtn: "Support on Saweria",
+      showAll: "Show All Supporters",
+      showLess: "Show Less",
+    },
     faq: {
       eyebrow: "TRANSPARENCY & FAQ",
       title: "Frequently asked questions.",
@@ -544,7 +835,7 @@ export const MYDEVICE_COPY = {
     },
     footer: {
       partOf: "Part of the ecosystem",
-      rights: "Built by Mosyahi · MIT License.",
+      rights: "© 2026 Mosyahi · MIT License.",
     },
   },
 } as const;

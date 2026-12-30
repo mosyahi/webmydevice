@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { MyDeviceProvider } from "@/components/MyDeviceProvider";
 import { fetchGitHubReleaseInfo } from "@/lib/github";
+import { fetchSaweriaDonations } from "@/lib/saweria";
 import { MYDEVICE_COPY } from "@/lib/i18n";
 
 const spaceGrotesk = Space_Grotesk({
@@ -119,7 +120,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialRelease = await fetchGitHubReleaseInfo();
+  const [initialRelease, initialSaweria] = await Promise.all([
+    fetchGitHubReleaseInfo(),
+    fetchSaweriaDonations(),
+  ]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -197,7 +201,12 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <MyDeviceProvider initialRelease={initialRelease}>{children}</MyDeviceProvider>
+        <MyDeviceProvider
+          initialRelease={initialRelease}
+          initialSaweria={initialSaweria}
+        >
+          {children}
+        </MyDeviceProvider>
         <Analytics />
       </body>
     </html>
